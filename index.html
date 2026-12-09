@@ -13,9 +13,7 @@
 
 <style>
 
-/* =========================
-   БАЗА
-========================= */
+/* ОСНОВА */
 
 * {
     margin: 0;
@@ -33,46 +31,10 @@ body {
     background: #fff;
     color: #292929;
     font-family: 'Montserrat', sans-serif;
-    font-size: clamp(14px, 2vw, 18px);
-    font-weight: 300;
-    line-height: 1.8;
-    text-align: center;
-    -webkit-font-smoothing: antialiased;
 }
 
 button, a {
     -webkit-tap-highlight-color: transparent;
-}
-
-/* =========================
-   ЕДИНЫЕ ЗАГОЛОВКИ
-   (шрифт 1, размер 1)
-========================= */
-
-h1, h2, h3, legend,
-.subtitle,
-.wedding-date,
-.location-title,
-.program-title,
-.program-time,
-.dresscode-title,
-.countdown-title,
-.gifts-title,
-.guest-title,
-.guest-question-title,
-.contacts-title,
-.contact-name,
-.countdown-number {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(22px, 5vw, 48px);
-    font-weight: 400;
-    line-height: 1.15;
-    letter-spacing: 0;
-    text-transform: none;
-    margin: 0;
-    padding: 0;
-    color: inherit;
-    text-align: center;
 }
 
 /* =========================
@@ -127,8 +89,20 @@ h1, h2, h3, legend,
 }
 
 .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(25px, 3.5vw, 42px);
     font-weight: 500;
-    margin-bottom: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 7.5vw, 92px);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+    white-space: nowrap;
 }
 
 /* СТРЕЛКА */
@@ -180,14 +154,14 @@ h1, h2, h3, legend,
 }
 
 .scroll-text {
-    font-size: inherit;
+    font-size: 14px;
     font-weight: 300;
-    letter-spacing: 1px;
     white-space: nowrap;
 }
 
 /* =========================
-   ВТОРОЙ ЭКРАН — ПРИГЛАШЕНИЕ
+   ВТОРОЙ ЭКРАН
+   ПРИГЛАШЕНИЕ
 ========================= */
 
 .invitation {
@@ -211,15 +185,24 @@ h1, h2, h3, legend,
 }
 
 .invitation-intro {
+    font-size: clamp(17px, 2.1vw, 28px);
+    font-weight: 300;
     line-height: 1.9;
 }
 
 .wedding-date {
-    margin: 20px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 7vw, 76px);
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 15px 0 17px;
+    white-space: nowrap;
 }
 
 .invitation-caption {
-    line-height: 1.7;
+    font-size: clamp(17px, 2.1vw, 28px);
+    font-weight: 300;
+    line-height: 1.6;
 }
 
 /* =========================
@@ -230,7 +213,7 @@ h1, h2, h3, legend,
     width: 100%;
     min-height: 0;
     margin: 90px 0 0;
-    padding: clamp(55px, 8vw, 95px) 30px;
+    padding: clamp(55px, 8vw, 105px) 30px;
     border-radius: 0;
     background: #292929;
     color: #fff;
@@ -242,18 +225,23 @@ h1, h2, h3, legend,
 }
 
 .location-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 78px);
+    font-weight: 400;
+    line-height: 1.05;
     text-transform: uppercase;
     margin-bottom: 24px;
 }
 
-.location-name {
+.location-name,
+.location-address {
     max-width: 700px;
+    font-size: clamp(17px, 2.2vw, 29px);
+    font-weight: 300;
     line-height: 1.7;
 }
 
 .location-address {
-    max-width: 700px;
-    line-height: 1.7;
     margin-top: 3px;
 }
 
@@ -261,19 +249,17 @@ h1, h2, h3, legend,
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: min(320px, 100%);
-    min-height: 56px;
-    padding: 15px 30px;
+    min-width: 0;
+    width: min(350px, 100%);
+    min-height: 68px;
+    padding: 20px 35px;
     margin-top: 30px;
     border-radius: 0;
     background: #fff;
     color: #292929;
-    font-family: 'Montserrat', sans-serif;
-    font-size: inherit;
+    font-size: 19px;
     font-weight: 300;
-    letter-spacing: 1px;
     text-decoration: none;
-    text-align: center;
     transition: background .3s ease;
 }
 
@@ -288,7 +274,7 @@ h1, h2, h3, legend,
 .countdown-section {
     width: 100%;
     min-height: 0;
-    padding: 55px 20px 60px;
+    padding: 60px 20px 65px;
     background: #fff;
     display: flex;
     flex-direction: column;
@@ -298,7 +284,11 @@ h1, h2, h3, legend,
 }
 
 .countdown-title {
-    margin-bottom: 35px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 78px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin-bottom: 40px;
 }
 
 .countdown {
@@ -318,24 +308,28 @@ h1, h2, h3, legend,
 }
 
 .countdown-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 86px);
+    font-weight: 400;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
 }
 
 .countdown-label {
-    font-size: inherit;
+    font-size: clamp(10px, 1.4vw, 13px);
     font-weight: 300;
-    letter-spacing: .5px;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    margin-top: 10px;
+    margin-top: 12px;
     color: #777;
 }
 
 .countdown-divider {
     width: 1px;
-    height: 40px;
+    height: 55px;
     background: #d8d8d8;
     flex-shrink: 0;
-    margin: 0 10px;
+    margin: 0 12px;
 }
 
 /* =========================
@@ -345,7 +339,7 @@ h1, h2, h3, legend,
 .program-section {
     width: 100%;
     background: #fff;
-    padding: 65px 4% 90px;
+    padding: 65px 4% 110px;
     color: #292929;
 }
 
@@ -356,8 +350,14 @@ h1, h2, h3, legend,
 }
 
 .program-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 78px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -1px;
     text-transform: uppercase;
-    margin: 0 0 55px;
+    text-align: center;
+    margin: 0 0 65px;
 }
 
 .program-item {
@@ -365,26 +365,31 @@ h1, h2, h3, legend,
     grid-template-columns: 23% 1fr;
     column-gap: 35px;
     align-items: start;
-    margin-bottom: 55px;
+    margin-bottom: 65px;
 }
 
 .program-line {
     width: 100%;
     height: 1px;
     background: #292929;
-    margin-top: 22px;
+    margin-top: 28px;
 }
 
 .program-info {
     min-width: 0;
-    text-align: center;
 }
 
 .program-time {
-    margin-bottom: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 70px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin-bottom: 5px;
 }
 
 .program-description {
+    font-size: clamp(16px, 2vw, 26px);
+    font-weight: 300;
     line-height: 1.8;
     color: #333;
 }
@@ -396,8 +401,8 @@ h1, h2, h3, legend,
 .dresscode-section {
     position: relative;
     width: 100%;
-    min-height: 0;
-    padding: 70px 25px 80px;
+    min-height: 680px;
+    padding: 100px 25px 110px;
     background: #292929;
     color: #fff;
     overflow: hidden;
@@ -424,20 +429,27 @@ h1, h2, h3, legend,
 }
 
 .dresscode-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 78px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -1px;
     text-transform: uppercase;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
 }
 
 .dresscode-decoration {
     width: 75px;
     height: 1px;
     background: rgba(255,255,255,.7);
-    margin: 0 auto 30px;
+    margin: 0 auto 35px;
 }
 
 .dresscode-text {
     max-width: 670px;
     margin: 0 auto;
+    font-size: clamp(16px, 2vw, 23px);
+    font-weight: 300;
     line-height: 1.9;
     color: rgba(255,255,255,.92);
 }
@@ -447,13 +459,14 @@ h1, h2, h3, legend,
     justify-content: center;
     align-items: center;
     gap: clamp(18px, 4vw, 42px);
-    margin: 50px auto 30px;
+    margin: 65px auto 35px;
 }
 
 .palette-item {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 0;
 }
 
 .palette-circle {
@@ -474,10 +487,13 @@ h1, h2, h3, legend,
 .palette-4 { background: #2f4f7f; }
 
 .dresscode-note {
-    margin-top: 35px;
-    letter-spacing: 1.5px;
+    margin-top: 45px;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    line-height: 1.8;
     text-transform: uppercase;
-    color: rgba(255,255,255,.7);
+    color: rgba(255,255,255,.65);
 }
 
 /* =========================
@@ -487,11 +503,12 @@ h1, h2, h3, legend,
 .gallery-section {
     width: 100%;
     background: #fff;
-    padding: 50px 0;
+    padding: 55px 0;
 }
 
 .gallery-container {
     width: 100%;
+    max-width: none;
     margin: 0 auto;
 }
 
@@ -600,266 +617,25 @@ h1, h2, h3, legend,
 }
 
 .gifts-title {
-    margin-bottom: 22px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 78px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 26px;
 }
 
 .gifts-text {
     max-width: 670px;
     margin: 0 auto;
+    font-size: clamp(16px, 2vw, 23px);
+    font-weight: 300;
     line-height: 1.9;
+    color: #333;
 }
 
 .gifts-text + .gifts-text {
-    margin-top: 16px;
-}
-
-/* =========================
-   АНКЕТА ГОСТЯ
-========================= */
-
-.guest-section {
-    width: 100%;
-    background: #fff;
-    color: #292929;
-    padding: 70px 20px 50px;
-}
-
-.guest-container {
-    width: 100%;
-    max-width: 720px;
-    margin: 0 auto;
-}
-
-.guest-title {
-    margin-bottom: 20px;
-}
-
-.guest-intro {
-    margin-bottom: 55px;
-    line-height: 1.9;
-    color: #666;
-}
-
-.guest-form {
-    display: flex;
-    flex-direction: column;
-    gap: 38px;
-}
-
-.guest-question {
-    border: none;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
-}
-
-.guest-question-title {
-    display: block;
-    width: 100%;
-    margin-bottom: 18px;
-}
-
-.guest-options {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.guest-option {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    font-size: inherit;
-    font-weight: 300;
-    line-height: 1.6;
-    cursor: pointer;
-    text-align: left;
-}
-
-.guest-option input {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 19px;
-    height: 19px;
-    min-width: 19px;
-    margin: 0;
-    border: 1px solid #999;
-    border-radius: 50%;
-    cursor: pointer;
-    position: relative;
-    background: #fff;
-}
-
-.guest-option input[type="checkbox"] {
-    border-radius: 0;
-}
-
-.guest-option input:checked {
-    border-color: #292929;
-}
-
-.guest-option input:checked::after {
-    content: "";
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    background: #292929;
-    border-radius: 50%;
-    top: 4px;
-    left: 4px;
-}
-
-.guest-option input[type="checkbox"]:checked::after {
-    width: 9px;
-    height: 5px;
-    background: transparent;
-    border-left: 1.5px solid #292929;
-    border-bottom: 1.5px solid #292929;
-    border-radius: 0;
-    transform: rotate(-45deg);
-    top: 4px;
-    left: 4px;
-}
-
-.guest-input {
-    display: block;
-    width: 100%;
-    border: none;
-    border-bottom: 1px solid #cfcfcf;
-    padding: 12px 0;
-    font-family: 'Montserrat', sans-serif;
-    font-size: inherit;
-    font-weight: 300;
-    line-height: 1.5;
-    outline: none;
-    background: transparent;
-    border-radius: 0;
-    color: #292929;
-    text-align: left;
-}
-
-.guest-input:focus {
-    border-bottom-color: #292929;
-}
-
-.guest-input::placeholder {
-    color: #999;
-}
-
-.guest-submit {
-    width: 100%;
-    min-height: 56px;
-    margin-top: 15px;
-    padding: 15px 20px;
-    background: #292929;
-    color: #fff;
-    border: none;
-    border-radius: 0;
-    font-family: 'Montserrat', sans-serif;
-    font-size: inherit;
-    font-weight: 400;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: background .3s ease;
-}
-
-.guest-submit:hover {
-    background: #555;
-}
-
-.guest-success {
-    display: none;
-    margin-top: 30px;
-    line-height: 1.5;
-}
-
-/* =========================
-   КОНТАКТЫ
-========================= */
-
-.contacts-section {
-    width: 100%;
-    background: #fff;
-    color: #292929;
-    padding: 50px 22px 80px;
-    text-align: center;
-}
-
-.contacts-container {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-.contacts-title {
-    margin-bottom: 18px;
-}
-
-.contacts-text {
-    max-width: 620px;
-    margin: 0 auto 45px;
-    line-height: 1.9;
-    color: #666;
-}
-
-.contacts-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 30px;
-}
-
-.contact-person {
-    padding: 25px 12px;
-    border-top: 1px solid #d8d8d8;
-}
-
-.contact-role {
-    font-size: inherit;
-    letter-spacing: 1.5px;
-    color: #888;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-}
-
-.contact-name {
-    margin-bottom: 12px;
-}
-
-.contact-phone {
-    display: inline-block;
-    color: #292929;
-    text-decoration: none;
-    font-size: inherit;
-    font-weight: 300;
-    border-bottom: 1px solid #aaa;
-    padding-bottom: 3px;
-    white-space: nowrap;
-}
-
-.contact-phone:hover {
-    border-color: #292929;
-}
-
-.contact-telegram {
-    display: inline-block;
-    margin-top: 10px;
-    color: #666;
-    text-decoration: none;
-    font-size: inherit;
-    font-weight: 300;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 2px;
-}
-
-.contact-telegram:hover {
-    color: #292929;
-    border-color: #292929;
-}
-
-.contacts-bottom {
-    margin-top: 45px;
-    font-style: italic;
-    color: #666;
+    margin-top: 18px;
 }
 
 /* =========================
@@ -929,6 +705,10 @@ h1, h2, h3, legend,
         grid-template-columns: 22% 1fr;
         column-gap: 25px;
     }
+
+    .dresscode-section {
+        min-height: 620px;
+    }
 }
 
 /* =========================
@@ -944,10 +724,17 @@ h1, h2, h3, legend,
         padding: 0 10px;
     }
 
+    .subtitle { font-size: 25px; }
+
+    .names {
+        font-size: clamp(30px, 8vw, 48px);
+        letter-spacing: -1px;
+    }
+
     .scroll { bottom: calc(6% + env(safe-area-inset-bottom)); }
     .scroll-line { height: 48px; margin-bottom: 25px; }
     .scroll-arrow { top: 40px; }
-    .scroll-text { letter-spacing: .5px; }
+    .scroll-text { font-size: 12px; }
 
     /* ПРИГЛАШЕНИЕ */
 
@@ -958,76 +745,124 @@ h1, h2, h3, legend,
 
     .invitation-text { padding: 0 15px; }
 
+    .invitation-intro,
+    .invitation-caption {
+        font-size: clamp(16px, 4.2vw, 21px);
+    }
+
+    .invitation-intro { line-height: 1.85; }
+
+    .wedding-date {
+        font-size: clamp(37px, 9vw, 53px);
+        margin: 17px 0;
+    }
+
     /* LOCATION */
 
     .location {
         width: 100%;
         margin: 100px 0 0;
-        padding: 60px 20px;
+        padding: 65px 20px;
+        min-height: 0;
+        border-radius: 0;
+    }
+
+    .location-title {
+        margin-bottom: 22px;
+    }
+
+    .location-name,
+    .location-address {
+        font-size: 16px;
+        line-height: 1.65;
     }
 
     .route-button {
-        min-height: 52px;
-        padding: 13px 20px;
+        min-height: 60px;
+        font-size: 12px;
+        padding: 15px 20px;
         margin-top: 25px;
     }
 
     /* ТАЙМЕР */
 
     .countdown-section {
-        padding: 45px 12px 50px;
+        min-height: 0;
+        padding: 50px 12px 55px;
     }
 
     .countdown-title {
-        margin-bottom: 25px;
+        margin-bottom: 30px;
     }
 
+    .countdown-number { font-size: clamp(39px, 11vw, 58px); }
+
     .countdown-label {
-        letter-spacing: 0;
-        margin-top: 8px;
+        font-size: 9px;
+        letter-spacing: .5px;
+        margin-top: 9px;
     }
 
     .countdown-divider {
-        height: 32px;
-        margin: 0 4px;
+        height: 38px;
+        margin: 0 5px;
     }
 
     /* ПРОГРАММА */
 
-    .program-section { padding: 55px 20px 65px; }
+    .program-section { padding: 55px 20px 75px; }
 
     .program-title {
-        margin: 0 0 45px;
+        letter-spacing: -0.5px;
+        margin: 0 0 55px;
     }
 
     .program-item {
         grid-template-columns: 1fr;
         gap: 15px;
-        margin-bottom: 42px;
+        margin-bottom: 48px;
     }
 
     .program-line {
-        width: 60px;
-        margin: 0 auto;
+        width: 65px;
+        margin-top: 0;
     }
 
     .program-time {
+        font-size: clamp(39px, 10vw, 55px);
         margin-bottom: 8px;
+    }
+
+    .program-description {
+        font-size: 15px;
+        line-height: 1.8;
     }
 
     /* ДРЕСС-КОД */
 
     .dresscode-section {
-        padding: 65px 25px;
+        min-height: 590px;
+        padding: 85px 25px;
     }
 
     .dresscode-section::before { inset: 14px; }
 
-    .dresscode-decoration { margin-bottom: 25px; }
+    .dresscode-title {
+        letter-spacing: -0.5px;
+        margin-bottom: 25px;
+    }
+
+    .dresscode-decoration { margin-bottom: 28px; }
+
+    .dresscode-text {
+        font-size: 15px;
+        line-height: 1.9;
+        max-width: 400px;
+    }
 
     .dresscode-palette {
         gap: clamp(12px, 4vw, 22px);
-        margin: 40px auto 25px;
+        margin: 48px auto 25px;
     }
 
     .palette-circle {
@@ -1035,14 +870,17 @@ h1, h2, h3, legend,
         height: clamp(43px, 12vw, 59px);
     }
 
+    .palette-item { gap: 0; }
+
     .dresscode-note {
-        margin-top: 30px;
-        letter-spacing: 1px;
+        margin-top: 32px;
+        font-size: 10px;
+        letter-spacing: 1.3px;
     }
 
     /* СЛАЙДЕР */
 
-    .gallery-section { padding: 35px 0; }
+    .gallery-section { padding: 40px 0; }
 
     .gallery-viewport {
         height: 60vh;
@@ -1066,53 +904,33 @@ h1, h2, h3, legend,
     /* ПОЖЕЛАНИЯ */
 
     .gifts-section { padding: 30px 18px 45px; }
-
-    /* АНКЕТА */
-
-    .guest-section {
-        padding: 60px 22px 45px;
-    }
-
-    .guest-intro {
-        margin-bottom: 45px;
-    }
-
-    .guest-form { gap: 34px; }
-
-    /* КОНТАКТЫ */
-
-    .contacts-section {
-        padding: 45px 18px 70px;
-    }
-
-    .contacts-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .contact-person {
-        padding: 22px 0;
-    }
-
-    .contact-phone,
-    .contact-telegram {
-        white-space: normal;
-    }
+    .gifts-text { font-size: 15px; }
 }
 
 /* МАЛЕНЬКИЕ ТЕЛЕФОНЫ */
 
 @media (max-width: 360px) {
 
+    .names { font-size: 28px; }
+    .subtitle { font-size: 22px; }
+    .wedding-date { font-size: 34px; }
+
     .location {
-        padding: 50px 15px;
+        padding: 60px 15px;
         margin-top: 60px;
     }
+
+    .countdown-number { font-size: 34px; }
+    .countdown-divider { margin: 0 3px; }
+    .countdown-label { font-size: 8px; }
 
     .program-section {
         padding-left: 16px;
         padding-right: 16px;
     }
+
+    .program-time { font-size: 37px; }
+    .program-description { font-size: 14px; }
 
     .dresscode-palette { gap: 10px; }
 
@@ -1121,9 +939,7 @@ h1, h2, h3, legend,
         height: 43px;
     }
 
-    .contacts-section {
-        padding: 40px 8px 65px;
-    }
+    .gifts-text { font-size: 14px; }
 }
 
 /* ОТКЛЮЧЕНИЕ АНИМАЦИЙ ПО ЗАПРОСУ */
@@ -1144,7 +960,255 @@ h1, h2, h3, legend,
     }
 }
 
+/* =========================
+   АНКЕТА ГОСТЯ
+========================= */
+
+.guest-section {
+    width: 100%;
+    background: #fff;
+    color: #292929;
+    padding: 100px 20px 60px;
+}
+
+.guest-container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.guest-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 78px);
+    font-weight: 400;
+    text-align: center;
+    line-height: 1.05;
+    margin-bottom: 20px;
+}
+
+.guest-intro {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: #666;
+    margin-bottom: 65px;
+}
+
+.guest-form {
+    display: flex;
+    flex-direction: column;
+    gap: 42px;
+}
+
+.guest-question {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.guest-question-title {
+    display: block;
+    width: 100%;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.guest-options {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.guest-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 14px;
+    font-weight: 300;
+    cursor: pointer;
+    line-height: 1.6;
+}
+
+.guest-option input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+    margin: 0;
+    border: 1px solid #999;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    background: #fff;
+}
+
+.guest-option input[type="checkbox"] {
+    border-radius: 0;
+}
+
+.guest-option input:checked {
+    border-color: #292929;
+}
+
+.guest-option input:checked::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #292929;
+    border-radius: 50%;
+    top: 4px;
+    left: 4px;
+}
+
+.guest-option input[type="checkbox"]:checked::after {
+    width: 9px;
+    height: 5px;
+    background: transparent;
+    border-left: 1.5px solid #292929;
+    border-bottom: 1.5px solid #292929;
+    border-radius: 0;
+    transform: rotate(-45deg);
+    top: 4px;
+    left: 4px;
+}
+
+.guest-input {
+    display: block;
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #cfcfcf;
+    padding: 13px 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    outline: none;
+    background: transparent;
+    border-radius: 0;
+    color: #292929;
+}
+
+.guest-input:focus {
+    border-bottom-color: #292929;
+}
+
+.guest-input::placeholder {
+    color: #999;
+}
+
+.guest-submit {
+    width: 100%;
+    min-height: 65px;
+    margin-top: 15px;
+    padding: 15px 20px;
+    background: #292929;
+    color: #fff;
+    border: none;
+    border-radius: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background .3s ease;
+}
+
+.guest-submit:hover {
+    background: #555;
+}
+
+.guest-success {
+    display: none;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    line-height: 1.4;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .guest-section {
+        padding: 75px 22px 45px;
+    }
+
+    .guest-intro {
+        font-size: 13px;
+        margin-bottom: 50px;
+    }
+
+    .guest-question-title { font-size: 26px; }
+
+    .guest-form { gap: 36px; }
+}
+
 </style>
+
+<style>
+/* ДОПОЛНИТЕЛЬНОЕ ОФОРМЛЕНИЕ CONTACTS */
+.contacts-section {
+    width: 100%;
+    background: #fff;
+    color: #292929;
+    padding: 60px 22px 110px;
+    text-align: center;
+}
+.contacts-container { width: 100%; max-width: 900px; margin: 0 auto; }
+.contacts-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 78px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin-bottom: 18px;
+}
+.contacts-text {
+    max-width: 620px; margin: 0 auto 48px; color: #666;
+    font-size: 14px; font-weight: 300; line-height: 1.9;
+}
+.contacts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.contact-person { padding: 25px 12px; border-top: 1px solid #d8d8d8; }
+.contact-role { font-size: 10px; letter-spacing: 2px; color: #888; margin-bottom: 12px; }
+.contact-name { font-family: 'Cormorant Garamond', serif; font-size: 32px; margin-bottom: 12px; }
+.contact-phone { color: #292929; text-decoration: none; font-size: 14px; font-weight: 300; border-bottom: 1px solid #aaa; padding-bottom: 4px; white-space: nowrap; }
+.contact-phone:hover { border-color: #292929; }
+.contact-telegram {
+    display: inline-block;
+    margin-top: 10px;
+    color: #666;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 300;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 2px;
+}
+.contact-telegram:hover { color: #292929; border-color: #292929; }
+.contacts-bottom { margin-top: 55px; font-family: 'Cormorant Garamond', serif; font-size: 27px; font-style: italic; color: #666; }
+@media (max-width: 600px) {
+    .contacts-section { padding: 45px 10px 85px; }
+    .contacts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .contact-person { padding: 16px 2px; }
+    .contact-name { font-size: 20px; margin-bottom: 8px; }
+    .contact-role { font-size: 7.5px; letter-spacing: .8px; margin-bottom: 8px; }
+    .contact-phone { font-size: 10px; padding-bottom: 2px; }
+    .contact-telegram { font-size: 9.5px; margin-top: 6px; }
+    .contacts-text { font-size: 13px; margin-bottom: 35px; }
+    .contacts-bottom { font-size: 23px; margin-top: 40px; }
+}
+@media (max-width: 360px) {
+    .contacts-section { padding: 40px 8px 75px; }
+    .contacts-grid { gap: 2px; }
+    .contact-person { padding: 14px 1px; }
+    .contact-name { font-size: 18px; }
+    .contact-role { font-size: 7px; letter-spacing: .6px; }
+    .contact-phone { font-size: 9.5px; }
+    .contact-telegram { font-size: 9px; }
+}
+</style>
+
 </head>
 
 <body>
@@ -1163,7 +1227,9 @@ h1, h2, h3, legend,
 
         <div class="subtitle reveal">WEDDING DAY</div>
 
-        <h1 class="names reveal">АНАСТАСИЯ &amp; ИЛЬЯ</h1>
+        <h1 class="names reveal">
+            АНАСТАСИЯ &amp; ИЛЬЯ
+        </h1>
 
     </div>
 
@@ -1172,7 +1238,9 @@ h1, h2, h3, legend,
         <div class="scroll-line"></div>
         <div class="scroll-arrow"></div>
 
-        <span class="scroll-text">ЛИСТАЙТЕ НИЖЕ</span>
+        <span class="scroll-text">
+            ЛИСТАЙТЕ НИЖЕ
+        </span>
 
     </a>
 
@@ -1191,7 +1259,9 @@ h1, h2, h3, legend,
             самый счастливый день нашей жизни
         </p>
 
-        <h2 class="wedding-date">25 ИЮНЯ 2027</h2>
+        <h2 class="wedding-date">
+            25 ИЮНЯ 2027
+        </h2>
 
         <p class="invitation-caption">
             День, когда мы станем семьёй
@@ -1203,11 +1273,17 @@ h1, h2, h3, legend,
 
     <div class="location reveal">
 
-        <h2 class="location-title">ЛОКАЦИЯ</h2>
+        <h2 class="location-title">
+            ЛОКАЦИЯ
+        </h2>
 
-        <p class="location-name">«Зал у Озера»</p>
+        <p class="location-name">
+            «Зал у Озера»
+        </p>
 
-        <p class="location-address">Оранжерейная улица, 20</p>
+        <p class="location-address">
+            Оранжерейная улица, 20
+        </p>
 
         <a
             href="https://www.google.com/maps/search/?api=1&query=Оранжерейная+улица,+20"
@@ -1229,7 +1305,9 @@ h1, h2, h3, legend,
 
     <div class="program-container">
 
-        <h2 class="program-title reveal">ПРОГРАММА ДНЯ</h2>
+        <h2 class="program-title reveal">
+            ПРОГРАММА ДНЯ
+        </h2>
 
         <div class="program-item reveal">
             <div class="program-line"></div>
@@ -1286,7 +1364,9 @@ h1, h2, h3, legend,
 
     <div class="dresscode-container reveal">
 
-        <h2 class="dresscode-title">ДРЕСС-КОД</h2>
+        <h2 class="dresscode-title">
+            ДРЕСС-КОД
+        </h2>
 
         <div class="dresscode-decoration"></div>
 
@@ -1317,7 +1397,9 @@ h1, h2, h3, legend,
 
         </div>
 
-        <div class="dresscode-note">СПАСИБО, ЧТО ВЫ С НАМИ</div>
+        <div class="dresscode-note">
+            СПАСИБО, ЧТО ВЫ С НАМИ
+        </div>
 
     </div>
 
@@ -1330,7 +1412,9 @@ h1, h2, h3, legend,
 
     <div class="reveal">
 
-        <h2 class="countdown-title">До нашей свадьбы осталось</h2>
+        <h2 class="countdown-title">
+            До нашей свадьбы осталось
+        </h2>
 
         <div class="countdown" id="countdown">
 
@@ -1420,7 +1504,6 @@ h1, h2, h3, legend,
 
 
 <!-- АНКЕТА ГОСТЯ -->
-
 <section class="guest-section" id="guest">
     <div class="guest-container">
 
@@ -1447,7 +1530,9 @@ h1, h2, h3, legend,
             </fieldset>
 
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">Сможете ли вы присутствовать?</legend>
+                <legend class="guest-question-title">
+                    Сможете ли вы присутствовать?
+                </legend>
                 <div class="guest-options">
                     <label class="guest-option">
                         <input type="radio" name="attendance"
@@ -1463,7 +1548,9 @@ h1, h2, h3, legend,
             </fieldset>
 
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">Какие напитки вы предпочитаете?</legend>
+                <legend class="guest-question-title">
+                    Какие напитки вы предпочитаете?
+                </legend>
                 <div class="guest-options">
                     <label class="guest-option">
                         <input type="checkbox" name="drinks" value="Шампанское">
@@ -1493,7 +1580,9 @@ h1, h2, h3, legend,
             </fieldset>
 
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">Аллергии и особенности питания</legend>
+                <legend class="guest-question-title">
+                    Аллергии и особенности питания
+                </legend>
                 <input
                     class="guest-input"
                     type="text"
@@ -1503,7 +1592,9 @@ h1, h2, h3, legend,
             </fieldset>
 
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">Есть ли у вас пожелания?</legend>
+                <legend class="guest-question-title">
+                    Есть ли у вас пожелания?
+                </legend>
                 <input
                     class="guest-input"
                     type="text"
@@ -1523,16 +1614,12 @@ h1, h2, h3, legend,
     </div>
 </section>
 
-
 <!-- КОНТАКТЫ -->
-
 <section class="contacts-section" id="contacts">
     <div class="contacts-container reveal">
         <h2 class="contacts-title">Контакты</h2>
-        <p class="contacts-text">
-            Если у вас возникнут вопросы по мероприятию,
-            пожалуйста, свяжитесь с нами. Мы с радостью вам поможем.
-        </p>
+        <p class="contacts-text">Если у вас возникнут вопросы по мероприятию,
+            пожалуйста, свяжитесь с нами. Мы с радостью вам поможем.</p>
 
         <div class="contacts-grid">
             <div class="contact-person">
@@ -1554,7 +1641,6 @@ h1, h2, h3, legend,
                 <a class="contact-telegram" href="https://t.me/dariamaslakova" target="_blank" rel="noopener noreferrer">@dariamaslakova</a>
             </div>
         </div>
-
         <p class="contacts-bottom">С нетерпением ждём встречи с вами!</p>
     </div>
 </section>
@@ -1743,5 +1829,3 @@ if (guestForm) {
 
 </body>
 </html>
-
-
