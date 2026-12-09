@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 
-<title>Дмитрий & Яна | Wedding Day</title>
+<title>Анастасия & Илья | Wedding Day</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +55,7 @@ button, a {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url("1.jpeg");
+    background-image: url("IMG_1045 - Nastya Milka.jpeg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -204,6 +204,14 @@ button, a {
     font-size: clamp(17px, 2.1vw, 28px);
     font-weight: 300;
     line-height: 1.6;
+}
+
+.invitation-note {
+    margin-top: 22px;
+    font-size: clamp(12px, 1.5vw, 15px);
+    font-weight: 300;
+    line-height: 1.7;
+    color: #777;
 }
 
 /* =========================
@@ -481,11 +489,10 @@ button, a {
     transform: translateY(-6px);
 }
 
-.palette-1 { background: #eee8df; }
-.palette-2 { background: #d3c7b8; }
-.palette-3 { background: #aaa49a; }
-.palette-4 { background: #77766f; }
-.palette-5 { background: #42413e; }
+.palette-1 { background: #6f1d2b; }
+.palette-2 { background: #d8a7b1; }
+.palette-3 { background: #a9c7e4; }
+.palette-4 { background: #2f4f7f; }
 
 .dresscode-note {
     margin-top: 45px;
@@ -495,6 +502,41 @@ button, a {
     line-height: 1.8;
     text-transform: uppercase;
     color: rgba(255,255,255,.65);
+}
+
+/* =========================
+   ПОДАРКИ И ПОЖЕЛАНИЯ
+========================= */
+
+.gifts-section {
+    width: 100%;
+    background: #fff;
+    color: #292929;
+    padding: 80px 22px 100px;
+    text-align: center;
+}
+
+.gifts-container {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.gifts-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 6vw, 64px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 22px;
+}
+
+.gifts-text {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #555;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.9;
 }
 
 /* =========================
@@ -527,8 +569,10 @@ button, a {
 #guestForm .guest-question:nth-of-type(1).reveal { transition-delay: .16s; }
 #guestForm .guest-question:nth-of-type(2).reveal { transition-delay: .24s; }
 #guestForm .guest-question:nth-of-type(3).reveal { transition-delay: .32s; }
+#guestForm .guest-question:nth-of-type(4).reveal { transition-delay: .40s; }
+#guestForm .guest-question:nth-of-type(5).reveal { transition-delay: .48s; }
 
-#guestForm .guest-submit.reveal { transition-delay: .4s; }
+#guestForm .guest-submit.reveal { transition-delay: .56s; }
 
 /* =========================
    АНИМАЦИИ
@@ -584,7 +628,7 @@ button, a {
     .subtitle { font-size: 25px; }
 
     .names {
-        font-size: clamp(34px, 8.8vw, 52px);
+        font-size: clamp(30px, 8vw, 48px);
         letter-spacing: -1px;
     }
 
@@ -739,13 +783,19 @@ button, a {
         font-size: 10px;
         letter-spacing: 1.3px;
     }
+
+    /* ПОДАРКИ */
+
+    .gifts-section { padding: 60px 18px 75px; }
+    .gifts-title { font-size: 40px; }
+    .gifts-text { font-size: 14px; }
 }
 
 /* МАЛЕНЬКИЕ ТЕЛЕФОНЫ */
 
 @media (max-width: 360px) {
 
-    .names { font-size: 32px; }
+    .names { font-size: 28px; }
     .subtitle { font-size: 22px; }
     .wedding-date { font-size: 34px; }
 
@@ -803,7 +853,7 @@ button, a {
     width: 100%;
     aspect-ratio: 1.2 / 1;
     max-height: 850px;
-    background-image: url("2.jpeg");
+    background-image: url("IMG_2013 - Nastya Milka.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -1013,7 +1063,7 @@ button, a {
     padding: 60px 22px 110px;
     text-align: center;
 }
-.contacts-container { width: 100%; max-width: 760px; margin: 0 auto; }
+.contacts-container { width: 100%; max-width: 900px; margin: 0 auto; }
 .contacts-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(52px, 7vw, 76px);
@@ -1025,20 +1075,32 @@ button, a {
     max-width: 620px; margin: 0 auto 48px; color: #666;
     font-size: 14px; font-weight: 300; line-height: 1.9;
 }
-.contacts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px; }
-.contact-person { padding: 25px 15px; border-top: 1px solid #d8d8d8; }
+.contacts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.contact-person { padding: 25px 12px; border-top: 1px solid #d8d8d8; }
 .contact-role { font-size: 10px; letter-spacing: 2px; color: #888; margin-bottom: 12px; }
-.contact-name { font-family: 'Cormorant Garamond', serif; font-size: 34px; margin-bottom: 12px; }
+.contact-name { font-family: 'Cormorant Garamond', serif; font-size: 32px; margin-bottom: 12px; }
 .contact-phone { color: #292929; text-decoration: none; font-size: 14px; font-weight: 300; border-bottom: 1px solid #aaa; padding-bottom: 4px; white-space: nowrap; }
 .contact-phone:hover { border-color: #292929; }
+.contact-telegram {
+    display: inline-block;
+    margin-top: 10px;
+    color: #666;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 300;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 2px;
+}
+.contact-telegram:hover { color: #292929; border-color: #292929; }
 .contacts-bottom { margin-top: 55px; font-family: 'Cormorant Garamond', serif; font-size: 27px; font-style: italic; color: #666; }
 @media (max-width: 600px) {
     .contacts-section { padding: 45px 14px 85px; }
-    .contacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .contacts-grid { grid-template-columns: 1fr; gap: 12px; }
     .contact-person { padding: 20px 6px; }
-    .contact-name { font-size: 26px; margin-bottom: 10px; }
+    .contact-name { font-size: 28px; margin-bottom: 10px; }
     .contact-role { font-size: 9px; letter-spacing: 1.2px; }
-    .contact-phone { font-size: 12px; }
+    .contact-phone { font-size: 13px; }
+    .contact-telegram { font-size: 12px; }
     .contacts-text { font-size: 13px; margin-bottom: 35px; }
     .contacts-bottom { font-size: 23px; margin-top: 40px; }
 }
@@ -1050,7 +1112,7 @@ button, a {
 
 <!-- ФОНОВАЯ МУЗЫКА (без кнопки) -->
 <audio id="backgroundMusic" loop preload="auto">
-    <source src="музыка.mp3" type="audio/mpeg">
+    <source src="музыка-2.mp3" type="audio/mpeg">
 </audio>
 
 
@@ -1063,7 +1125,7 @@ button, a {
         <div class="subtitle reveal">WEDDING DAY</div>
 
         <h1 class="names reveal">
-            ДМИТРИЙ &amp; ЯНА
+            АНАСТАСИЯ &amp; ИЛЬЯ
         </h1>
 
     </div>
@@ -1095,11 +1157,15 @@ button, a {
         </p>
 
         <h2 class="wedding-date">
-            23 АПРЕЛЯ 2027
+            25 ИЮНЯ 2027
         </h2>
 
         <p class="invitation-caption">
             День, когда мы станем семьёй
+        </p>
+
+        <p class="invitation-note">
+            Пожалуйста, обратите внимание: свадьба без детей.
         </p>
 
     </div>
@@ -1113,15 +1179,15 @@ button, a {
         </h2>
 
         <p class="location-name">
-            Загородный клуб «Лесная усадьба»
+            «Зал у Озера»
         </p>
 
         <p class="location-address">
-            Минский район, д. Боровляны, ул. Центральная, 12
+            Оранжерейная улица, 20
         </p>
 
         <a
-            href="https://www.google.com/maps/search/?api=1&query=Минский+район,+Боровляны,+Центральная+12"
+            href="https://www.google.com/maps/search/?api=1&query=Оранжерейная+улица,+20"
             target="_blank"
             rel="noopener noreferrer"
             class="route-button"
@@ -1147,10 +1213,10 @@ button, a {
         <div class="program-item reveal">
             <div class="program-line"></div>
             <div class="program-info">
-                <h3 class="program-time">14:00 Сбор гостей</h3>
+                <h3 class="program-time">15:00 Сбор гостей</h3>
                 <p class="program-description">
-                    Приветственные напитки,<br>
-                    лёгкие закуски и первые фотографии
+                    Приветственные напитки<br>
+                    и первые фотографии
                 </p>
             </div>
         </div>
@@ -1158,9 +1224,9 @@ button, a {
         <div class="program-item reveal">
             <div class="program-line"></div>
             <div class="program-info">
-                <h3 class="program-time">15:00 Церемония</h3>
+                <h3 class="program-time">16:00 Выездная регистрация</h3>
                 <p class="program-description">
-                    Выездная регистрация брака<br>
+                    Церемония бракосочетания<br>
                     под открытым небом
                 </p>
             </div>
@@ -1169,10 +1235,10 @@ button, a {
         <div class="program-item reveal">
             <div class="program-line"></div>
             <div class="program-info">
-                <h3 class="program-time">16:00 Поздравления</h3>
+                <h3 class="program-time">17:00 Праздничный ужин</h3>
                 <p class="program-description">
-                    Шампанское, объятия<br>
-                    и фотосессия с гостями
+                    Банкет, поздравления<br>
+                    и танцы
                 </p>
             </div>
         </div>
@@ -1180,21 +1246,10 @@ button, a {
         <div class="program-item reveal">
             <div class="program-line"></div>
             <div class="program-info">
-                <h3 class="program-time">18:00 Свадебный ужин</h3>
+                <h3 class="program-time">22:30 Завершение вечера</h3>
                 <p class="program-description">
-                    Праздничный банкет,<br>
-                    тёплые слова и танцы
-                </p>
-            </div>
-        </div>
-
-        <div class="program-item reveal">
-            <div class="program-line"></div>
-            <div class="program-info">
-                <h3 class="program-time">23:00 Финал вечера</h3>
-                <p class="program-description">
-                    Завершающий танец<br>
-                    и праздничный салют
+                    Финальный танец<br>
+                    и тёплые объятия
                 </p>
             </div>
         </div>
@@ -1218,9 +1273,9 @@ button, a {
 
         <p class="dresscode-text">
             Дорогие гости, мы будем рады,
-            если вы поддержите атмосферу нашего праздника
-            и выберете для своего образа оттенки,
-            представленные в нашей палитре.
+            если вы поддержите коктейльный стиль нашего праздника
+            и выберете для своего образа оттенки из нашей палитры:
+            бордовый, пыльно-розовый, голубой и синий.
         </p>
 
         <div class="dresscode-palette">
@@ -1241,10 +1296,6 @@ button, a {
                 <div class="palette-circle palette-4"></div>
             </div>
 
-            <div class="palette-item">
-                <div class="palette-circle palette-5"></div>
-            </div>
-
         </div>
 
         <div class="dresscode-note">
@@ -1253,6 +1304,19 @@ button, a {
 
     </div>
 
+</section>
+
+
+<!-- ПОДАРКИ И ПОЖЕЛАНИЯ -->
+
+<section class="gifts-section" id="gifts">
+    <div class="gifts-container reveal">
+        <h2 class="gifts-title">Подарки и пожелания</h2>
+        <p class="gifts-text">
+            Ваше присутствие — самый ценный подарок.
+            Будем благодарны за конверт с тёплыми пожеланиями.
+        </p>
+    </div>
 </section>
 
 
@@ -1311,8 +1375,9 @@ button, a {
         <h2 class="guest-title reveal">Анкета гостя</h2>
 
         <p class="guest-intro reveal">
-            Дорогие гости, пожалуйста, ответьте на несколько вопросов,
-            чтобы мы могли подготовить для вас незабываемый праздник.
+            Дорогие гости, пожалуйста, подтвердите своё присутствие
+            до 15.04.2027, ответив на несколько вопросов.
+            Это поможет нам подготовить для вас незабываемый праздник.
         </p>
 
         <form class="guest-form" id="guestForm">
@@ -1365,14 +1430,30 @@ button, a {
                         Красное вино
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="drinks" value="Крепкий алкоголь">
-                        Крепкий алкоголь
+                        <input type="checkbox" name="drinks" value="Водка">
+                        Водка
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="drinks" value="Безалкогольные напитки">
-                        Безалкогольные напитки
+                        <input type="checkbox" name="drinks" value="Виски">
+                        Виски
+                    </label>
+                    <label class="guest-option">
+                        <input type="checkbox" name="drinks" value="Безалкогольные">
+                        Безалкогольные
                     </label>
                 </div>
+            </fieldset>
+
+            <fieldset class="guest-question reveal">
+                <legend class="guest-question-title">
+                    Аллергии и особенности питания
+                </legend>
+                <input
+                    class="guest-input"
+                    type="text"
+                    name="allergy"
+                    placeholder="Аллергии и особенности питания (необязательно)"
+                >
             </fieldset>
 
             <fieldset class="guest-question reveal">
@@ -1408,13 +1489,21 @@ button, a {
         <div class="contacts-grid">
             <div class="contact-person">
                 <p class="contact-role">НЕВЕСТА</p>
-                <h3 class="contact-name">Яна</h3>
-                <a class="contact-phone" href="tel:+375291234567">+375 29 123-45-67</a>
+                <h3 class="contact-name">Анастасия</h3>
+                <a class="contact-phone" href="tel:+79850061216">+7 985 006-12-16</a>
+                <a class="contact-telegram" href="https://t.me/nesti_plus" target="_blank" rel="noopener noreferrer">@nesti_plus</a>
             </div>
             <div class="contact-person">
                 <p class="contact-role">ЖЕНИХ</p>
-                <h3 class="contact-name">Дмитрий</h3>
-                <a class="contact-phone" href="tel:+375337654321">+375 33 765-43-21</a>
+                <h3 class="contact-name">Илья</h3>
+                <a class="contact-phone" href="tel:+79779628611">+7 977 962-86-11</a>
+                <a class="contact-telegram" href="https://t.me/Dsss50" target="_blank" rel="noopener noreferrer">@Dsss50</a>
+            </div>
+            <div class="contact-person">
+                <p class="contact-role">КООРДИНАТОР</p>
+                <h3 class="contact-name">Дарья</h3>
+                <a class="contact-phone" href="tel:+79776300787">+7 977 630-07-87</a>
+                <a class="contact-telegram" href="https://t.me/dariamaslakova" target="_blank" rel="noopener noreferrer">@dariamaslakova</a>
             </div>
         </div>
         <p class="contacts-bottom">С нетерпением ждём встречи с вами!</p>
@@ -1453,7 +1542,7 @@ window.addEventListener('load', startMusic);
    ТАЙМЕР
 ========================= */
 
-const weddingDate = new Date(2027, 3, 23, 0, 0, 0).getTime();
+const weddingDate = new Date(2027, 5, 25, 0, 0, 0).getTime();
 
 const daysElement = document.getElementById('days');
 const hoursElement = document.getElementById('hours');
@@ -1526,6 +1615,7 @@ if (guestForm) {
             name: formData.get('guestName'),
             attendance: formData.get('attendance'),
             drinks: formData.getAll('drinks'),
+            allergy: formData.get('allergy'),
             wishes: formData.get('wishes')
         };
 
