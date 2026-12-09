@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -231,18 +230,7 @@ button, a {
     font-weight: 400;
     line-height: 1.05;
     text-transform: uppercase;
-    margin-bottom: 28px;
-}
-
-.location-photo {
-    width: 100%;
-    max-width: 720px;
-    aspect-ratio: 16 / 10;
-    margin: 0 auto 34px;
-    background-image: url("IMG_2013 - Nastya Milka.jpeg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    margin-bottom: 24px;
 }
 
 .location-name,
@@ -285,8 +273,8 @@ button, a {
 
 .countdown-section {
     width: 100%;
-    min-height: 430px;
-    padding: 105px 20px 110px;
+    min-height: 0;
+    padding: 60px 20px 65px;
     background: #fff;
     display: flex;
     flex-direction: column;
@@ -300,7 +288,7 @@ button, a {
     font-size: clamp(35px, 5vw, 55px);
     font-weight: 400;
     line-height: 1.15;
-    margin-bottom: 45px;
+    margin-bottom: 40px;
 }
 
 .countdown {
@@ -514,19 +502,21 @@ button, a {
 .gallery-section {
     width: 100%;
     background: #fff;
-    padding: 95px 20px 100px;
+    padding: 55px 0;
 }
 
 .gallery-container {
     width: 100%;
-    max-width: 1000px;
+    max-width: none;
     margin: 0 auto;
 }
 
 .gallery-viewport {
     position: relative;
     width: 100%;
-    aspect-ratio: 3 / 2;
+    height: 70vh;
+    max-height: 640px;
+    min-height: 320px;
     overflow: hidden;
     background: #f2f2f2;
 }
@@ -630,7 +620,7 @@ button, a {
     font-size: clamp(44px, 6vw, 64px);
     font-weight: 400;
     line-height: 1.1;
-    margin-bottom: 22px;
+    margin-bottom: 26px;
 }
 
 .gifts-text {
@@ -642,13 +632,8 @@ button, a {
     line-height: 1.9;
 }
 
-.gifts-note {
-    margin-top: 30px;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(19px, 2.4vw, 24px);
-    font-style: italic;
-    line-height: 1.5;
-    color: #666;
+.gifts-text + .gifts-text {
+    margin-top: 18px;
 }
 
 /* =========================
@@ -782,12 +767,7 @@ button, a {
 
     .location-title {
         font-size: 48px;
-        margin-bottom: 25px;
-    }
-
-    .location-photo {
-        aspect-ratio: 4 / 3;
-        margin: 0 auto 28px;
+        margin-bottom: 22px;
     }
 
     .location-name,
@@ -806,13 +786,13 @@ button, a {
     /* ТАЙМЕР */
 
     .countdown-section {
-        min-height: 360px;
-        padding: 80px 12px 85px;
+        min-height: 0;
+        padding: 50px 12px 55px;
     }
 
     .countdown-title {
         font-size: clamp(31px, 8vw, 39px);
-        margin-bottom: 35px;
+        margin-bottom: 30px;
     }
 
     .countdown-number { font-size: clamp(39px, 11vw, 58px); }
@@ -903,9 +883,13 @@ button, a {
 
     /* СЛАЙДЕР */
 
-    .gallery-section { padding: 70px 14px 75px; }
+    .gallery-section { padding: 40px 0; }
 
-    .gallery-viewport { aspect-ratio: 4 / 5; }
+    .gallery-viewport {
+        height: 60vh;
+        max-height: 560px;
+        min-height: 280px;
+    }
 
     .gallery-arrow {
         width: 44px;
@@ -925,7 +909,6 @@ button, a {
     .gifts-section { padding: 60px 18px 75px; }
     .gifts-title { font-size: 40px; }
     .gifts-text { font-size: 14px; }
-    .gifts-note { margin-top: 24px; }
 }
 
 /* МАЛЕНЬКИЕ ТЕЛЕФОНЫ */
@@ -1301,8 +1284,6 @@ button, a {
             ЛОКАЦИЯ
         </h2>
 
-        <div class="location-photo" role="img" aria-label="Фото локации"></div>
-
         <p class="location-name">
             «Зал у Озера»
         </p>
@@ -1513,16 +1494,16 @@ button, a {
 </section>
 
 
-<!-- ПОДАРКИ И ПОЖЕЛАНИЯ -->
+<!-- ПОЖЕЛАНИЯ -->
 
 <section class="gifts-section" id="gifts">
     <div class="gifts-container reveal">
-        <h2 class="gifts-title">Подарки и пожелания</h2>
+        <h2 class="gifts-title">Пожелания</h2>
         <p class="gifts-text">
-            Ваше присутствие — самый ценный подарок.
+            Ваше присутствие — самый ценный подарок для нас.
             Будем благодарны за конверт с тёплыми пожеланиями.
         </p>
-        <p class="gifts-note">
+        <p class="gifts-text">
             Обратите внимание: наша свадьба проходит без детей.
         </p>
     </div>
@@ -1682,21 +1663,25 @@ const music = document.getElementById('backgroundMusic');
 
 music.volume = 0.4;
 
-async function startMusic() {
-    try {
-        await music.play();
-    } catch (error) {
-        // Автозапуск может быть запрещён браузером.
+function startMusic() {
+    if (!music.paused) return;
+    const promise = music.play();
+    if (promise !== undefined) {
+        promise.catch(function () {
+            // Автозапуск может быть запрещён браузером до первого действия пользователя.
+        });
     }
 }
 
-document.addEventListener('click', function firstInteraction() {
-    if (music.paused) {
-        startMusic();
-    }
-}, { once: true });
+// Пытаемся запустить сразу, не дожидаясь полной загрузки страницы (картинок и т.д.)
+startMusic();
 
-window.addEventListener('load', startMusic);
+// Если браузер заблокировал автозапуск — запускаем при первом действии пользователя
+['click', 'touchstart', 'keydown'].forEach(function (eventName) {
+    document.addEventListener(eventName, startMusic, { once: true, passive: true });
+});
+
+window.addEventListener('scroll', startMusic, { once: true, passive: true });
 
 
 /* =========================
@@ -1851,4 +1836,3 @@ if (guestForm) {
 
 </body>
 </html>
-```
