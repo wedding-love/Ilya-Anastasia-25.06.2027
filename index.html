@@ -606,14 +606,7 @@ button, a {
     width: 100%;
     background: #fff;
     color: #292929;
-    padding: 40px 20px 55px;
-    text-align: center;
-}
-
-.gifts-container {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
+    padding: 60px 20px 0;
 }
 
 .gifts-title {
@@ -622,20 +615,23 @@ button, a {
     font-weight: 400;
     line-height: 1.05;
     letter-spacing: -1px;
-    margin-bottom: 26px;
+    text-align: center;
+    margin-bottom: 20px;
 }
 
 .gifts-text {
-    max-width: 670px;
-    margin: 0 auto;
-    font-size: clamp(16px, 2vw, 23px);
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
     font-weight: 300;
     line-height: 1.9;
-    color: #333;
+    color: #666;
+    max-width: 720px;
+    margin: 0 auto 18px;
 }
 
-.gifts-text + .gifts-text {
-    margin-top: 18px;
+.gifts-text:last-child {
+    margin-bottom: 0;
 }
 
 /* =========================
@@ -903,8 +899,8 @@ button, a {
 
     /* ПОЖЕЛАНИЯ */
 
-    .gifts-section { padding: 30px 18px 45px; }
-    .gifts-text { font-size: 15px; }
+    .gifts-section { padding: 45px 20px 0; }
+    .gifts-text { font-size: 13px; }
 }
 
 /* МАЛЕНЬКИЕ ТЕЛЕФОНЫ */
@@ -938,8 +934,6 @@ button, a {
         width: 43px;
         height: 43px;
     }
-
-    .gifts-text { font-size: 14px; }
 }
 
 /* ОТКЛЮЧЕНИЕ АНИМАЦИЙ ПО ЗАПРОСУ */
@@ -1490,7 +1484,7 @@ button, a {
 <!-- ПОЖЕЛАНИЯ -->
 
 <section class="gifts-section" id="gifts">
-    <div class="gifts-container reveal">
+    <div class="reveal">
         <h2 class="gifts-title">Пожелания</h2>
         <p class="gifts-text">
             Ваше присутствие — самый ценный подарок для нас.
