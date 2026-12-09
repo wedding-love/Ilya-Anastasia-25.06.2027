@@ -69,10 +69,10 @@ button, a {
     inset: 0;
     background: linear-gradient(
         to bottom,
-        rgba(60,20,30,.08),
-        rgba(60,20,30,.12) 40%,
-        rgba(60,20,30,.35) 65%,
-        rgba(40,10,15,.75)
+        rgba(0,0,0,.05),
+        rgba(0,0,0,.08) 40%,
+        rgba(0,0,0,.30) 65%,
+        rgba(0,0,0,.68)
     );
     z-index: 1;
 }
@@ -207,7 +207,7 @@ button, a {
 }
 
 /* =========================
-   LOCATION
+   LOCATION (БОРДОВЫЙ)
 ========================= */
 
 .location {
@@ -262,82 +262,16 @@ button, a {
     font-weight: 300;
     letter-spacing: 1px;
     text-decoration: none;
-    transition: background .3s ease;
+    transition: background .3s ease, color .3s ease;
 }
 
 .route-button:hover {
     background: #a9c7e4;
+    color: #2f4f7f;
 }
 
 /* =========================
-   ТАЙМЕР
-========================= */
-
-.countdown-section {
-    width: 100%;
-    min-height: 0;
-    padding: 60px 20px 65px;
-    background: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.countdown-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 7vw, 78px);
-    font-weight: 400;
-    line-height: 1.05;
-    margin-bottom: 40px;
-    color: #6f1d2b;
-}
-
-.countdown {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    max-width: 720px;
-}
-
-.countdown-item {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.countdown-number {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 8vw, 86px);
-    font-weight: 400;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    color: #6f1d2b;
-}
-
-.countdown-label {
-    font-size: clamp(10px, 1.4vw, 13px);
-    font-weight: 300;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-top: 12px;
-    color: #7a95ac;
-}
-
-.countdown-divider {
-    width: 1px;
-    height: 55px;
-    background: #a9c7e4;
-    flex-shrink: 0;
-    margin: 0 12px;
-}
-
-/* =========================
-   ПРОГРАММА ДНЯ
+   ПРОГРАММА ДНЯ (БЕЛЫЙ)
 ========================= */
 
 .program-section {
@@ -401,7 +335,7 @@ button, a {
 }
 
 /* =========================
-   ДРЕСС-КОД
+   ДРЕСС-КОД (БОРДОВЫЙ)
 ========================= */
 
 .dresscode-section {
@@ -421,7 +355,7 @@ button, a {
     content: "";
     position: absolute;
     inset: 25px;
-    border: 1px solid rgba(255,255,255,.17);
+    border: 1px solid rgba(169,199,228,.35);
     pointer-events: none;
 }
 
@@ -479,7 +413,7 @@ button, a {
     width: clamp(48px, 7vw, 76px);
     height: clamp(48px, 7vw, 76px);
     border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.4);
+    border: 1px solid rgba(169,199,228,.5);
     transition: transform .4s ease;
 }
 
@@ -499,11 +433,78 @@ button, a {
     letter-spacing: 2px;
     line-height: 1.8;
     text-transform: uppercase;
-    color: rgba(255,255,255,.65);
+    color: rgba(169,199,228,.75);
 }
 
 /* =========================
-   СЛАЙДЕР С ФОТО
+   ТАЙМЕР (ГОЛУБОЙ ФОН)
+========================= */
+
+.countdown-section {
+    width: 100%;
+    min-height: 0;
+    padding: 60px 20px 65px;
+    background: #eef4f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.countdown-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 78px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin-bottom: 40px;
+    color: #6f1d2b;
+}
+
+.countdown {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 720px;
+}
+
+.countdown-item {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.countdown-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 86px);
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #6f1d2b;
+}
+
+.countdown-label {
+    font-size: clamp(10px, 1.4vw, 13px);
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 12px;
+    color: #2f4f7f;
+}
+
+.countdown-divider {
+    width: 1px;
+    height: 55px;
+    background: #a9c7e4;
+    flex-shrink: 0;
+    margin: 0 12px;
+}
+
+/* =========================
+   СЛАЙДЕР С ФОТО (БЕЛЫЙ)
 ========================= */
 
 .gallery-section {
@@ -605,14 +606,14 @@ button, a {
 }
 
 /* =========================
-   ПОЖЕЛАНИЯ
+   ПОЖЕЛАНИЯ (ГОЛУБОЙ ФОН)
 ========================= */
 
 .gifts-section {
     width: 100%;
-    background: #fff;
+    background: #eef4f9;
     color: #2a1f22;
-    padding: 60px 20px 0;
+    padding: 50px 20px;
 }
 
 .gifts-title {
@@ -920,7 +921,7 @@ button, a {
 
     /* ПОЖЕЛАНИЯ */
 
-    .gifts-section { padding: 45px 20px 0; }
+    .gifts-section { padding: 40px 20px; }
 
     /* АНКЕТА */
 
@@ -958,6 +959,10 @@ button, a {
 
     /* КОНТАКТЫ */
 
+    .contacts-section {
+        padding: 45px 16px 70px;
+    }
+
     .contacts-text {
         font-size: 15px;
         line-height: 1.8;
@@ -965,16 +970,16 @@ button, a {
     }
 
     .contacts-grid {
-        gap: 10px;
+        gap: 16px;
     }
 
     .contact-person {
-        flex: 0 0 calc((100% - 10px) / 2);
+        flex: 0 0 calc(50% - 8px);
         padding: 20px 6px;
     }
 
     .contact-person--coordinator {
-        flex: 0 0 100%;
+        flex: 0 0 calc(50% - 8px);
     }
 
     .contact-name { font-size: 24px; margin-bottom: 10px; }
@@ -1025,13 +1030,13 @@ button, a {
 
     /* КОНТАКТЫ */
 
-    .contacts-grid { gap: 6px; }
-    .contact-person { flex: 0 0 calc((100% - 6px) / 2); padding: 16px 4px; }
-    .contact-person--coordinator { flex: 0 0 100%; }
+    .contacts-grid { gap: 10px; }
+    .contact-person { flex: 0 0 calc(50% - 5px); padding: 16px 3px; }
+    .contact-person--coordinator { flex: 0 0 calc(50% - 5px); }
     .contact-name { font-size: 20px; }
     .contact-role { font-size: 8px; }
-    .contact-phone { font-size: 11px; }
-    .contact-telegram { font-size: 10px; }
+    .contact-phone { font-size: 10.5px; }
+    .contact-telegram { font-size: 9.5px; }
 }
 
 /* ОТКЛЮЧЕНИЕ АНИМАЦИЙ ПО ЗАПРОСУ */
@@ -1053,7 +1058,7 @@ button, a {
 }
 
 /* =========================
-   АНКЕТА ГОСТЯ
+   АНКЕТА ГОСТЯ (БЕЛЫЙ)
 ========================= */
 
 .guest-section {
@@ -1230,14 +1235,15 @@ button, a {
 
 <style>
 /* =========================
-   КОНТАКТЫ
+   КОНТАКТЫ (ГОЛУБОЙ ФОН)
+   Треугольник: 2 сверху, 1 снизу по центру
 ========================= */
 
 .contacts-section {
     width: 100%;
-    background: #fff;
+    background: #eef4f9;
     color: #2a1f22;
-    padding: 60px 22px 110px;
+    padding: 60px 22px 90px;
     text-align: center;
 }
 
@@ -1271,27 +1277,28 @@ button, a {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 30px;
+    align-items: flex-start;
+    gap: 24px;
     max-width: 760px;
     margin: 0 auto;
 }
 
 .contact-person {
-    flex: 0 0 calc((100% - 30px) / 2);
+    flex: 0 0 calc(50% - 12px);
     max-width: 340px;
     padding: 25px 12px;
-    border-top: 1px solid #e0c8cc;
+    border-top: 1px solid #d8c4c8;
 }
 
 .contact-person--coordinator {
-    flex: 0 0 100%;
+    flex: 0 0 calc(50% - 12px);
     max-width: 340px;
 }
 
 .contact-role {
     font-size: 11px;
     letter-spacing: 2px;
-    color: #8a5c62;
+    color: #2f4f7f;
     margin-bottom: 12px;
 }
 
@@ -1322,11 +1329,11 @@ button, a {
 .contact-telegram {
     display: inline-block;
     margin-top: 10px;
-    color: #8a5c62;
+    color: #2f4f7f;
     text-decoration: none;
     font-size: 14px;
     font-weight: 300;
-    border-bottom: 1px solid #d8c4c8;
+    border-bottom: 1px solid #a9c7e4;
     padding-bottom: 2px;
 }
 
@@ -1802,10 +1809,8 @@ function startMusic() {
     }
 }
 
-// Пытаемся запустить сразу, не дожидаясь полной загрузки страницы (картинок и т.д.)
 startMusic();
 
-// Если браузер заблокировал автозапуск — запускаем при первом действии пользователя
 ['click', 'touchstart', 'keydown'].forEach(function (eventName) {
     document.addEventListener(eventName, startMusic, { once: true, passive: true });
 });
@@ -1952,8 +1957,6 @@ if (guestForm) {
             wishes: formData.get('wishes')
         };
 
-        // Ответ пока выводится в консоль браузера.
-        // Для получения ответов от гостей подключите Google Sheets или Firebase.
         console.log('Ответ гостя:', guest);
 
         guestForm.style.display = 'none';
