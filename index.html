@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -59,7 +60,6 @@ button, a {
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    filter: grayscale(100%);
     transform: scale(1.06);
     animation: photoAppear 2s ease forwards;
 }
@@ -206,14 +206,6 @@ button, a {
     line-height: 1.6;
 }
 
-.invitation-note {
-    margin-top: 22px;
-    font-size: clamp(12px, 1.5vw, 15px);
-    font-weight: 300;
-    line-height: 1.7;
-    color: #777;
-}
-
 /* =========================
    LOCATION
 ========================= */
@@ -240,6 +232,17 @@ button, a {
     line-height: 1.05;
     text-transform: uppercase;
     margin-bottom: 28px;
+}
+
+.location-photo {
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 16 / 10;
+    margin: 0 auto 34px;
+    background-image: url("IMG_2013 - Nastya Milka.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .location-name,
@@ -505,6 +508,106 @@ button, a {
 }
 
 /* =========================
+   СЛАЙДЕР С ФОТО
+========================= */
+
+.gallery-section {
+    width: 100%;
+    background: #fff;
+    padding: 95px 20px 100px;
+}
+
+.gallery-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.gallery-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: #f2f2f2;
+}
+
+.gallery-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform .7s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+}
+
+.gallery-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+}
+
+.gallery-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.gallery-arrow::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-top: 1px solid #fff;
+    border-right: 1px solid #fff;
+    filter: drop-shadow(0 0 4px rgba(0,0,0,.45));
+}
+
+.gallery-prev { left: 4px; }
+.gallery-next { right: 4px; }
+
+.gallery-prev::before { transform: translate(-30%, -50%) rotate(-135deg); }
+.gallery-next::before { transform: translate(-70%, -50%) rotate(45deg); }
+
+.gallery-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 3;
+}
+
+.gallery-dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,.5);
+    cursor: pointer;
+    transition: background .3s ease;
+}
+
+.gallery-dot.active {
+    background: #fff;
+}
+
+/* =========================
    ПОДАРКИ И ПОЖЕЛАНИЯ
 ========================= */
 
@@ -537,6 +640,15 @@ button, a {
     font-size: 15px;
     font-weight: 300;
     line-height: 1.9;
+}
+
+.gifts-note {
+    margin-top: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(19px, 2.4vw, 24px);
+    font-style: italic;
+    line-height: 1.5;
+    color: #666;
 }
 
 /* =========================
@@ -673,6 +785,11 @@ button, a {
         margin-bottom: 25px;
     }
 
+    .location-photo {
+        aspect-ratio: 4 / 3;
+        margin: 0 auto 28px;
+    }
+
     .location-name,
     .location-address {
         font-size: 16px;
@@ -784,11 +901,31 @@ button, a {
         letter-spacing: 1.3px;
     }
 
+    /* СЛАЙДЕР */
+
+    .gallery-section { padding: 70px 14px 75px; }
+
+    .gallery-viewport { aspect-ratio: 4 / 5; }
+
+    .gallery-arrow {
+        width: 44px;
+        height: 44px;
+    }
+
+    .gallery-arrow::before {
+        width: 10px;
+        height: 10px;
+    }
+
+    .gallery-prev { left: 0; }
+    .gallery-next { right: 0; }
+
     /* ПОДАРКИ */
 
     .gifts-section { padding: 60px 18px 75px; }
     .gifts-title { font-size: 40px; }
     .gifts-text { font-size: 14px; }
+    .gifts-note { margin-top: 24px; }
 }
 
 /* МАЛЕНЬКИЕ ТЕЛЕФОНЫ */
@@ -843,20 +980,6 @@ button, a {
         transform: none;
         transition: none;
     }
-}
-
-/* =========================
-   ФОТО ПЕРЕД АНКЕТОЙ
-========================= */
-
-.guest-photo {
-    width: 100%;
-    aspect-ratio: 1.2 / 1;
-    max-height: 850px;
-    background-image: url("IMG_2013 - Nastya Milka.jpeg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
 }
 
 /* =========================
@@ -1031,11 +1154,6 @@ button, a {
 }
 
 @media (max-width: 600px) {
-    .guest-photo {
-        aspect-ratio: 1 / 1;
-        max-height: none;
-    }
-
     .guest-section {
         padding: 75px 22px 45px;
     }
@@ -1094,15 +1212,24 @@ button, a {
 .contact-telegram:hover { color: #292929; border-color: #292929; }
 .contacts-bottom { margin-top: 55px; font-family: 'Cormorant Garamond', serif; font-size: 27px; font-style: italic; color: #666; }
 @media (max-width: 600px) {
-    .contacts-section { padding: 45px 14px 85px; }
-    .contacts-grid { grid-template-columns: 1fr; gap: 12px; }
-    .contact-person { padding: 20px 6px; }
-    .contact-name { font-size: 28px; margin-bottom: 10px; }
-    .contact-role { font-size: 9px; letter-spacing: 1.2px; }
-    .contact-phone { font-size: 13px; }
-    .contact-telegram { font-size: 12px; }
+    .contacts-section { padding: 45px 10px 85px; }
+    .contacts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .contact-person { padding: 16px 2px; }
+    .contact-name { font-size: 20px; margin-bottom: 8px; }
+    .contact-role { font-size: 7.5px; letter-spacing: .8px; margin-bottom: 8px; }
+    .contact-phone { font-size: 10px; padding-bottom: 2px; }
+    .contact-telegram { font-size: 9.5px; margin-top: 6px; }
     .contacts-text { font-size: 13px; margin-bottom: 35px; }
     .contacts-bottom { font-size: 23px; margin-top: 40px; }
+}
+@media (max-width: 360px) {
+    .contacts-section { padding: 40px 8px 75px; }
+    .contacts-grid { gap: 2px; }
+    .contact-person { padding: 14px 1px; }
+    .contact-name { font-size: 18px; }
+    .contact-role { font-size: 7px; letter-spacing: .6px; }
+    .contact-phone { font-size: 9.5px; }
+    .contact-telegram { font-size: 9px; }
 }
 </style>
 
@@ -1164,10 +1291,6 @@ button, a {
             День, когда мы станем семьёй
         </p>
 
-        <p class="invitation-note">
-            Пожалуйста, обратите внимание: свадьба без детей.
-        </p>
-
     </div>
 
     <!-- LOCATION -->
@@ -1177,6 +1300,8 @@ button, a {
         <h2 class="location-title">
             ЛОКАЦИЯ
         </h2>
+
+        <div class="location-photo" role="img" aria-label="Фото локации"></div>
 
         <p class="location-name">
             «Зал у Озера»
@@ -1307,19 +1432,6 @@ button, a {
 </section>
 
 
-<!-- ПОДАРКИ И ПОЖЕЛАНИЯ -->
-
-<section class="gifts-section" id="gifts">
-    <div class="gifts-container reveal">
-        <h2 class="gifts-title">Подарки и пожелания</h2>
-        <p class="gifts-text">
-            Ваше присутствие — самый ценный подарок.
-            Будем благодарны за конверт с тёплыми пожеланиями.
-        </p>
-    </div>
-</section>
-
-
 <!-- ТАЙМЕР -->
 
 <section class="countdown-section">
@@ -1365,8 +1477,57 @@ button, a {
 </section>
 
 
-<!-- ФОТО ПЕРЕД АНКЕТОЙ -->
-<section class="guest-photo" aria-label="Свадебная фотография"></section>
+<!-- СЛАЙДЕР С ФОТО -->
+
+<section class="gallery-section" id="gallery">
+
+    <div class="gallery-container reveal">
+
+        <div class="gallery-viewport">
+
+            <div class="gallery-track" id="galleryTrack">
+
+                <div class="gallery-slide">
+                    <img src="DSC01594 - Nastya Milka.jpeg" alt="Свадебное фото" loading="lazy">
+                </div>
+
+                <div class="gallery-slide">
+                    <img src="DSC01723 - Nastya Milka.jpeg" alt="Свадебное фото" loading="lazy">
+                </div>
+
+                <div class="gallery-slide">
+                    <img src="DSC01464 - Nastya Milka.jpeg" alt="Свадебное фото" loading="lazy">
+                </div>
+
+            </div>
+
+            <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Предыдущее фото"></button>
+            <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Следующее фото"></button>
+
+            <div class="gallery-dots" id="galleryDots"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ПОДАРКИ И ПОЖЕЛАНИЯ -->
+
+<section class="gifts-section" id="gifts">
+    <div class="gifts-container reveal">
+        <h2 class="gifts-title">Подарки и пожелания</h2>
+        <p class="gifts-text">
+            Ваше присутствие — самый ценный подарок.
+            Будем благодарны за конверт с тёплыми пожеланиями.
+        </p>
+        <p class="gifts-note">
+            Обратите внимание: наша свадьба проходит без детей.
+        </p>
+    </div>
+</section>
+
 
 <!-- АНКЕТА ГОСТЯ -->
 <section class="guest-section" id="guest">
@@ -1600,6 +1761,64 @@ revealElements.forEach(element => {
 
 
 /* =========================
+   СЛАЙДЕР С ФОТО
+========================= */
+
+const galleryTrack = document.getElementById('galleryTrack');
+const galleryPrev = document.getElementById('galleryPrev');
+const galleryNext = document.getElementById('galleryNext');
+const galleryDots = document.getElementById('galleryDots');
+
+if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
+
+    const totalSlides = galleryTrack.children.length;
+    let currentSlide = 0;
+
+    for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Фото ' + (i + 1));
+        dot.addEventListener('click', function () {
+            goToSlide(i);
+        });
+        galleryDots.appendChild(dot);
+    }
+
+    function goToSlide(index) {
+        currentSlide = (index + totalSlides) % totalSlides;
+        galleryTrack.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+        Array.from(galleryDots.children).forEach(function (dot, i) {
+            dot.classList.toggle('active', i === currentSlide);
+        });
+    }
+
+    galleryPrev.addEventListener('click', function () {
+        goToSlide(currentSlide - 1);
+    });
+
+    galleryNext.addEventListener('click', function () {
+        goToSlide(currentSlide + 1);
+    });
+
+    let touchStartX = null;
+
+    galleryTrack.addEventListener('touchstart', function (event) {
+        touchStartX = event.touches[0].clientX;
+    }, { passive: true });
+
+    galleryTrack.addEventListener('touchend', function (event) {
+        if (touchStartX === null) return;
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+            goToSlide(currentSlide + (deltaX < 0 ? 1 : -1));
+        }
+        touchStartX = null;
+    }, { passive: true });
+}
+
+
+/* =========================
    АНКЕТА ГОСТЯ
 ========================= */
 
@@ -1632,3 +1851,4 @@ if (guestForm) {
 
 </body>
 </html>
+```
