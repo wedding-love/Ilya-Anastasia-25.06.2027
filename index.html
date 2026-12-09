@@ -622,16 +622,30 @@ button, a {
 .gifts-text {
     text-align: center;
     font-family: 'Montserrat', sans-serif;
-    font-size: 15px;
+    font-size: clamp(16px, 2vw, 26px);
     font-weight: 300;
-    line-height: 1.9;
-    color: #666;
+    line-height: 1.8;
+    color: #333;
     max-width: 720px;
     margin: 0 auto 18px;
 }
 
 .gifts-text:last-child {
     margin-bottom: 0;
+}
+
+/* =========================
+   ЕДИНЫЙ ЗАГОЛОВОК — ОДНА СТРОКА
+========================= */
+
+.location-title,
+.program-title,
+.dresscode-title,
+.countdown-title,
+.gifts-title,
+.guest-title,
+.contacts-title {
+    white-space: nowrap;
 }
 
 /* =========================
@@ -723,7 +737,7 @@ button, a {
     .subtitle { font-size: 25px; }
 
     .names {
-        font-size: clamp(30px, 8vw, 48px);
+        font-size: clamp(24px, 7.5vw, 48px);
         letter-spacing: -1px;
     }
 
@@ -749,7 +763,7 @@ button, a {
     .invitation-intro { line-height: 1.85; }
 
     .wedding-date {
-        font-size: clamp(37px, 9vw, 53px);
+        font-size: clamp(26px, 9vw, 53px);
         margin: 17px 0;
     }
 
@@ -900,16 +914,47 @@ button, a {
     /* ПОЖЕЛАНИЯ */
 
     .gifts-section { padding: 45px 20px 0; }
-    .gifts-text { font-size: 13px; }
+
+    /* АНКЕТА */
+
+    .guest-section {
+        padding: 75px 22px 45px;
+    }
+
+    .guest-intro {
+        margin-bottom: 50px;
+    }
+
+    .guest-question-title { font-size: 26px; }
+
+    .guest-form { gap: 36px; }
+
+    /* ЕДИНЫЙ РАЗМЕР ЗАГОЛОВКОВ — ОДНА СТРОКА НА ЛЮБОМ ТЕЛЕФОНЕ */
+
+    .location-title,
+    .program-title,
+    .dresscode-title,
+    .countdown-title,
+    .gifts-title,
+    .guest-title,
+    .contacts-title {
+        font-size: clamp(20px, 7.8vw, 48px);
+    }
+
+    /* ГОСТЕВОЙ ТЕКСТ — КАК ОПИСАНИЕ ТАЙМИНГА */
+
+    .guest-intro,
+    .gifts-text {
+        font-size: 15px;
+        line-height: 1.8;
+    }
 }
 
 /* МАЛЕНЬКИЕ ТЕЛЕФОНЫ */
 
 @media (max-width: 360px) {
 
-    .names { font-size: 28px; }
     .subtitle { font-size: 22px; }
-    .wedding-date { font-size: 34px; }
 
     .location {
         padding: 60px 15px;
@@ -933,6 +978,14 @@ button, a {
     .palette-circle {
         width: 43px;
         height: 43px;
+    }
+
+    /* ГОСТЕВОЙ ТЕКСТ — КАК ОПИСАНИЕ ТАЙМИНГА */
+
+    .guest-intro,
+    .gifts-text {
+        font-size: 14px;
+        line-height: 1.8;
     }
 }
 
@@ -982,10 +1035,10 @@ button, a {
 
 .guest-intro {
     text-align: center;
-    font-size: 15px;
+    font-size: clamp(16px, 2vw, 26px);
     font-weight: 300;
-    line-height: 1.9;
-    color: #666;
+    line-height: 1.8;
+    color: #333;
     margin-bottom: 65px;
 }
 
@@ -1123,21 +1176,6 @@ button, a {
     font-size: 30px;
     line-height: 1.4;
     margin-top: 30px;
-}
-
-@media (max-width: 600px) {
-    .guest-section {
-        padding: 75px 22px 45px;
-    }
-
-    .guest-intro {
-        font-size: 13px;
-        margin-bottom: 50px;
-    }
-
-    .guest-question-title { font-size: 26px; }
-
-    .guest-form { gap: 36px; }
 }
 
 </style>
