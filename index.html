@@ -926,8 +926,6 @@ button, a {
         margin-bottom: 40px;
     }
 
-    .guest-question-title { font-size: 26px; }
-
     .guest-form { gap: 36px; }
 
     /* ГОСТЕВОЙ ТЕКСТ — КАК ОПИСАНИЕ ТАЙМИНГА */
@@ -1050,14 +1048,16 @@ button, a {
     min-width: 0;
 }
 
+/* Вопросы анкеты — помещаются в одну строку */
 .guest-question-title {
     display: block;
     width: 100%;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 29px;
+    font-size: clamp(15px, 2.4vw, 26px);
     font-weight: 500;
     margin-bottom: 22px;
     color: #fff;
+    white-space: nowrap;
 }
 
 .guest-options {
