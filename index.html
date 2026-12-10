@@ -370,19 +370,19 @@ button, a {
 
 .dresscode-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 7vw, 78px);
+    font-size: clamp(65px, 10vw, 115px);
     font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -1px;
+    line-height: 1;
+    letter-spacing: -2px;
     text-transform: uppercase;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
 }
 
 .dresscode-decoration {
     width: 75px;
     height: 1px;
     background: #c3def9;
-    margin: 0 auto 25px;
+    margin: 0 auto 35px;
 }
 
 .dresscode-text {
@@ -454,9 +454,9 @@ button, a {
 
 .countdown-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 7vw, 78px);
+    font-size: clamp(35px, 5vw, 55px);
     font-weight: 400;
-    line-height: 1.05;
+    line-height: 1.15;
     margin-bottom: 25px;
     color: #50050c;
 }
@@ -504,7 +504,7 @@ button, a {
 }
 
 /* =========================
-   СЛАЙДЕР С ФОТО (БОРДОВЫЙ ФОН)
+   СЛАЙДЕР С ФОТО (БОРДОВЫЙ)
 ========================= */
 
 .gallery-section {
@@ -618,7 +618,7 @@ button, a {
 
 .gifts-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 7vw, 78px);
+    font-size: clamp(55px, 8vw, 82px);
     font-weight: 400;
     line-height: 1.05;
     text-align: center;
@@ -639,20 +639,6 @@ button, a {
 
 .gifts-text:last-child {
     margin-bottom: 0;
-}
-
-/* =========================
-   ЕДИНЫЙ ЗАГОЛОВОК — ОДНА СТРОКА
-========================= */
-
-.location-title,
-.program-title,
-.dresscode-title,
-.countdown-title,
-.gifts-title,
-.guest-title,
-.contacts-title {
-    white-space: nowrap;
 }
 
 /* =========================
@@ -744,7 +730,7 @@ button, a {
     .subtitle { font-size: 25px; }
 
     .names {
-        font-size: clamp(24px, 7.5vw, 48px);
+        font-size: clamp(34px, 8.8vw, 52px);
         letter-spacing: -1px;
     }
 
@@ -770,7 +756,7 @@ button, a {
     .invitation-intro { line-height: 1.85; }
 
     .wedding-date {
-        font-size: clamp(26px, 9vw, 53px);
+        font-size: clamp(37px, 9vw, 53px);
         margin: 17px 0;
     }
 
@@ -785,6 +771,7 @@ button, a {
     }
 
     .location-title {
+        font-size: 48px;
         margin-bottom: 22px;
     }
 
@@ -809,6 +796,7 @@ button, a {
     }
 
     .countdown-title {
+        font-size: clamp(31px, 8vw, 39px);
         margin-bottom: 25px;
     }
 
@@ -830,6 +818,7 @@ button, a {
     .program-section { padding: 35px 20px 50px; }
 
     .program-title {
+        font-size: 42px;
         letter-spacing: -0.5px;
         margin: 0 0 35px;
     }
@@ -865,11 +854,12 @@ button, a {
     .dresscode-section::before { inset: 14px; }
 
     .dresscode-title {
-        letter-spacing: -0.5px;
+        font-size: clamp(57px, 14vw, 78px);
+        letter-spacing: -1px;
         margin-bottom: 25px;
     }
 
-    .dresscode-decoration { margin-bottom: 25px; }
+    .dresscode-decoration { margin-bottom: 28px; }
 
     .dresscode-text {
         font-size: 15px;
@@ -922,11 +912,15 @@ button, a {
 
     .gifts-section { padding: 30px 20px; }
 
+    .gifts-title { font-size: 58px; }
+
     /* АНКЕТА */
 
     .guest-section {
         padding: 40px 22px 40px;
     }
+
+    .guest-title { font-size: 58px; }
 
     .guest-intro {
         margin-bottom: 40px;
@@ -935,18 +929,6 @@ button, a {
     .guest-question-title { font-size: 26px; }
 
     .guest-form { gap: 36px; }
-
-    /* ЕДИНЫЙ РАЗМЕР ЗАГОЛОВКОВ — ОДНА СТРОКА НА ЛЮБОМ ТЕЛЕФОНЕ */
-
-    .location-title,
-    .program-title,
-    .dresscode-title,
-    .countdown-title,
-    .gifts-title,
-    .guest-title,
-    .contacts-title {
-        font-size: clamp(20px, 7.8vw, 48px);
-    }
 
     /* ГОСТЕВОЙ ТЕКСТ — КАК ОПИСАНИЕ ТАЙМИНГА */
 
@@ -961,12 +943,16 @@ button, a {
 
 @media (max-width: 360px) {
 
+    .names { font-size: 32px; }
     .subtitle { font-size: 22px; }
+    .wedding-date { font-size: 34px; }
 
     .location {
         padding: 35px 15px;
         margin-top: 30px;
     }
+
+    .location-title { font-size: 42px; }
 
     .countdown-number { font-size: 34px; }
     .countdown-divider { margin: 0 3px; }
@@ -977,6 +963,7 @@ button, a {
         padding-right: 16px;
     }
 
+    .program-title { font-size: 36px; }
     .program-time { font-size: 37px; }
     .program-description { font-size: 14px; }
 
@@ -1033,7 +1020,7 @@ button, a {
 
 .guest-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 7vw, 78px);
+    font-size: clamp(55px, 8vw, 82px);
     font-weight: 400;
     text-align: center;
     line-height: 1.05;
@@ -1213,12 +1200,11 @@ button, a {
 
 .contacts-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 7vw, 78px);
+    font-size: clamp(52px, 7vw, 76px);
     font-weight: 400;
     line-height: 1.05;
     margin-bottom: 18px;
     color: #50050c;
-    white-space: nowrap;
 }
 
 .contacts-text {
