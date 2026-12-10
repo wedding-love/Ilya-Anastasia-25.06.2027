@@ -28,7 +28,7 @@ html {
 body {
     width: 100%;
     overflow-x: hidden;
-    background: #fff;
+    background: #c3def9;
     color: #2a1f22;
     font-family: 'Montserrat', sans-serif;
 }
@@ -160,7 +160,7 @@ button, a {
 }
 
 /* =========================
-   ВТОРОЙ ЭКРАН (БЕЛЫЙ)
+   ВТОРОЙ ЭКРАН (ГОЛУБОЙ)
    ПРИГЛАШЕНИЕ
 ========================= */
 
@@ -168,7 +168,7 @@ button, a {
     width: 100%;
     min-height: 100vh;
     min-height: 100svh;
-    background: #fff;
+    background: #c3def9;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -181,7 +181,7 @@ button, a {
     max-width: 700px;
     padding: 0 20px;
     text-align: center;
-    color: #303030;
+    color: #2a1f22;
 }
 
 .invitation-intro {
@@ -197,7 +197,7 @@ button, a {
     line-height: 1.1;
     margin: 15px 0 17px;
     white-space: nowrap;
-    color: #50050c; /* Глубокий бордовый */
+    color: #50050c;
 }
 
 .invitation-caption {
@@ -266,7 +266,7 @@ button, a {
 }
 
 .route-button:hover {
-    background: #c3def9; /* Голубой */
+    background: #c3def9;
     color: #2f4f7f;
 }
 
@@ -276,7 +276,7 @@ button, a {
 
 .program-section {
     width: 100%;
-    background: #c3def9; /* Голубой фон */
+    background: #c3def9;
     padding: 65px 4% 110px;
     color: #2a1f22;
 }
@@ -355,7 +355,7 @@ button, a {
     content: "";
     position: absolute;
     inset: 25px;
-    border: 1px solid rgba(195,222,249,.3); /* Голубая рамка */
+    border: 1px solid rgba(195,222,249,.3);
     pointer-events: none;
 }
 
@@ -421,10 +421,11 @@ button, a {
     transform: translateY(-6px);
 }
 
-.palette-1 { background: #50050c; }
-.palette-2 { background: #d8a7b1; }
-.palette-3 { background: #c3def9; }
-.palette-4 { background: #2f4f7f; }
+/* ОБНОВЛЁННАЯ ПАЛИТРА ДРЕСС-КОДА */
+.palette-1 { background: #9ae7fe; }
+.palette-2 { background: #00407c; }
+.palette-3 { background: #fed1fe; }
+.palette-4 { background: #7b022c; }
 
 .dresscode-note {
     margin-top: 45px;
@@ -504,12 +505,12 @@ button, a {
 }
 
 /* =========================
-   СЛАЙДЕР С ФОТО (БЕЛЫЙ)
+   СЛАЙДЕР С ФОТО (БОРДОВЫЙ ФОН)
 ========================= */
 
 .gallery-section {
     width: 100%;
-    background: #fff;
+    background: #50050c;
     padding: 0;
 }
 
@@ -526,7 +527,7 @@ button, a {
     max-height: 640px;
     min-height: 320px;
     overflow: hidden;
-    background: #f2f2f2;
+    background: #50050c;
 }
 
 .gallery-track {
@@ -1016,13 +1017,13 @@ button, a {
 }
 
 /* =========================
-   АНКЕТА ГОСТЯ (БЕЛЫЙ)
+   АНКЕТА ГОСТЯ (БОРДОВЫЙ)
 ========================= */
 
 .guest-section {
     width: 100%;
-    background: #fff;
-    color: #2a1f22;
+    background: #50050c;
+    color: #fff;
     padding: 100px 20px 60px;
 }
 
@@ -1039,7 +1040,7 @@ button, a {
     text-align: center;
     line-height: 1.05;
     margin-bottom: 20px;
-    color: #50050c;
+    color: #fff;
 }
 
 .guest-intro {
@@ -1047,7 +1048,7 @@ button, a {
     font-size: clamp(16px, 2vw, 26px);
     font-weight: 300;
     line-height: 1.8;
-    color: #333;
+    color: rgba(255,255,255,0.85);
     margin-bottom: 65px;
 }
 
@@ -1071,7 +1072,7 @@ button, a {
     font-size: 29px;
     font-weight: 500;
     margin-bottom: 22px;
-    color: #50050c;
+    color: #fff;
 }
 
 .guest-options {
@@ -1088,6 +1089,7 @@ button, a {
     font-weight: 300;
     cursor: pointer;
     line-height: 1.6;
+    color: #fff;
 }
 
 .guest-option input {
@@ -1097,11 +1099,11 @@ button, a {
     height: 19px;
     min-width: 19px;
     margin: 0;
-    border: 1px solid #b8a0a5;
+    border: 1px solid rgba(255,255,255,0.4);
     border-radius: 50%;
     cursor: pointer;
     position: relative;
-    background: #fff;
+    background: transparent;
 }
 
 .guest-option input[type="checkbox"] {
@@ -1109,7 +1111,7 @@ button, a {
 }
 
 .guest-option input:checked {
-    border-color: #50050c;
+    border-color: #c3def9;
 }
 
 .guest-option input:checked::after {
@@ -1117,7 +1119,7 @@ button, a {
     position: absolute;
     width: 9px;
     height: 9px;
-    background: #50050c;
+    background: #c3def9;
     border-radius: 50%;
     top: 4px;
     left: 4px;
@@ -1127,8 +1129,8 @@ button, a {
     width: 9px;
     height: 5px;
     background: transparent;
-    border-left: 1.5px solid #50050c;
-    border-bottom: 1.5px solid #50050c;
+    border-left: 1.5px solid #c3def9;
+    border-bottom: 1.5px solid #c3def9;
     border-radius: 0;
     transform: rotate(-45deg);
     top: 4px;
@@ -1139,7 +1141,7 @@ button, a {
     display: block;
     width: 100%;
     border: none;
-    border-bottom: 1px solid #d8c4c8;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
     padding: 13px 0;
     font-family: 'Montserrat', sans-serif;
     font-size: 14px;
@@ -1147,15 +1149,15 @@ button, a {
     outline: none;
     background: transparent;
     border-radius: 0;
-    color: #2a1f22;
+    color: #fff;
 }
 
 .guest-input:focus {
-    border-bottom-color: #50050c;
+    border-bottom-color: #c3def9;
 }
 
 .guest-input::placeholder {
-    color: #a08a8f;
+    color: rgba(255,255,255,0.4);
 }
 
 .guest-submit {
@@ -1163,8 +1165,8 @@ button, a {
     min-height: 65px;
     margin-top: 15px;
     padding: 15px 20px;
-    background: #50050c;
-    color: #fff;
+    background: #c3def9;
+    color: #50050c;
     border: none;
     border-radius: 0;
     font-family: 'Montserrat', sans-serif;
@@ -1176,7 +1178,7 @@ button, a {
 }
 
 .guest-submit:hover {
-    background: #3a0308;
+    background: #a8c9e8;
 }
 
 .guest-success {
@@ -1186,7 +1188,7 @@ button, a {
     font-size: 30px;
     line-height: 1.4;
     margin-top: 30px;
-    color: #50050c;
+    color: #c3def9;
 }
 
 </style>
@@ -1504,7 +1506,7 @@ button, a {
             Дорогие гости, мы будем рады,
             если вы поддержите коктейльный стиль нашего праздника
             и выберете для своего образа оттенки из нашей палитры:
-            бордовый, пыльно-розовый, голубой и синий.
+            голубой, синий, пыльно-розовый и бордовый.
         </p>
 
         <div class="dresscode-palette">
