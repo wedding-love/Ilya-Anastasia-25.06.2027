@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
-<!-- Шаг 2: Стили Pageclip -->
 <link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen">
 
 <style>
@@ -29,7 +28,6 @@ body {
 
 button, a { -webkit-tap-highlight-color: transparent; }
 
-/* ГЛОБАЛЬНОЕ ИСПРАВЛЕНИЕ: убираем любые визуальные прыжки при фокусе */
 input, textarea, select, button {
     -webkit-appearance: none;
     -moz-appearance: none;
@@ -629,9 +627,14 @@ input:focus, textarea:focus, select:focus, button:focus {
     top: 4px;
     left: 4px;
 }
+
+/* ✅ ИСПРАВЛЕНИЕ: фиксированная высота инпута — форма больше не «растёт» при вводе */
 .guest-input {
     display: block;
     width: 100%;
+    height: 47px;
+    min-height: 47px;
+    max-height: 47px;
     border: none;
     border-bottom: 1px solid rgba(255,255,255,0.3);
     padding: 13px 0;
@@ -655,6 +658,19 @@ input:focus, textarea:focus, select:focus, button:focus {
     line-height: 20px;
 }
 .guest-input::placeholder { color: rgba(255,255,255,0.4); }
+
+/* ✅ На мобильных шрифт 16px — iOS больше не зумит и не «прыгает» */
+@media (max-width: 600px) {
+    .guest-input,
+    .guest-input:focus {
+        font-size: 16px;
+        line-height: 20px;
+        height: 47px;
+        min-height: 47px;
+        max-height: 47px;
+        padding: 13px 0;
+    }
+}
 
 .guest-submit {
     width: 100%;
@@ -963,8 +979,6 @@ div[data-pageclip-target="overlay"] {
             Это поможет нам подготовить для вас незабываемый праздник.
         </p>
 
-        <!-- ✅ Форма Pageclip: поля идут в нужном порядке -->
-        <!-- ВНИМАНИЕ: Замените URL ниже на URL вашей НОВОЙ формы, которую вы создадите в Pageclip -->
         <form
             action="https://send.pageclip.co/mtvLcDTwcI0zEpu1LxzuJiO1c98EkEmM/Answers"
             class="guest-form pageclip-form"
@@ -978,7 +992,7 @@ div[data-pageclip-target="overlay"] {
                 <input
                     class="guest-input"
                     type="text"
-                    name="Имя и фамилия"
+                    name="1. Имя и фамилия"
                     placeholder="Введите ваше имя"
                     autocomplete="name"
                     required
@@ -990,45 +1004,46 @@ div[data-pageclip-target="overlay"] {
                 <legend class="guest-question-title">Сможете ли вы присутствовать?</legend>
                 <div class="guest-options">
                     <label class="guest-option">
-                        <input type="radio" name="Присутствие" value="Да, приду" required>
+                        <input type="radio" name="2. Присутствие" value="Да, приду" required>
                         Да, приду
                     </label>
                     <label class="guest-option">
-                        <input type="radio" name="Присутствие" value="К сожалению, не смогу">
+                        <input type="radio" name="2. Присутствие" value="К сожалению, не смогу">
                         К сожалению, не смогу
                     </label>
                 </div>
             </fieldset>
 
-            <!-- 3. Напитки -->
+            <!-- 3. Напитки — всё собирается в одно поле "3. Напитки" -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Какие напитки вы предпочитаете?</legend>
-                <div class="guest-options">
+                <div class="guest-options" id="drinksGroup">
                     <label class="guest-option">
-                        <input type="checkbox" name="Напитки[Шампанское]" value="Да">
+                        <input type="checkbox" value="Шампанское">
                         Шампанское
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="Напитки[Белое вино]" value="Да">
+                        <input type="checkbox" value="Белое вино">
                         Белое вино
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="Напитки[Красное вино]" value="Да">
+                        <input type="checkbox" value="Красное вино">
                         Красное вино
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="Напитки[Водка]" value="Да">
+                        <input type="checkbox" value="Водка">
                         Водка
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="Напитки[Виски]" value="Да">
+                        <input type="checkbox" value="Виски">
                         Виски
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="Напитки[Безалкогольные]" value="Да">
+                        <input type="checkbox" value="Безалкогольные">
                         Безалкогольные
                     </label>
                 </div>
+                <input type="hidden" name="3. Напитки" id="drinksHidden" value="Не выбрано">
             </fieldset>
 
             <!-- 4. Аллергии -->
@@ -1037,7 +1052,7 @@ div[data-pageclip-target="overlay"] {
                 <input
                     class="guest-input"
                     type="text"
-                    name="Аллергии"
+                    name="4. Аллергии"
                     placeholder="Аллергии (необязательно)"
                 >
             </fieldset>
@@ -1048,7 +1063,7 @@ div[data-pageclip-target="overlay"] {
                 <input
                     class="guest-input"
                     type="text"
-                    name="Пожелания"
+                    name="5. Пожелания"
                     placeholder="Пожелания (необязательно)"
                 >
             </fieldset>
@@ -1095,7 +1110,6 @@ div[data-pageclip-target="overlay"] {
     </div>
 </section>
 
-<!-- ✅ Шаг 1: Скрипт Pageclip перед </body> -->
 <script src="https://s.pageclip.co/v1/pageclip.js" charset="utf-8"></script>
 
 <script>
@@ -1197,6 +1211,26 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
         touchStartX = null;
     }, { passive: true });
 }
+
+/* ✅ СБОР ВЫБРАННЫХ НАПИТКОВ В ОДНО ПОЛЕ */
+(function initDrinksField() {
+    const drinksGroup = document.getElementById('drinksGroup');
+    const drinksHidden = document.getElementById('drinksHidden');
+    if (!drinksGroup || !drinksHidden) return;
+
+    function syncDrinks() {
+        const checked = Array.from(
+            drinksGroup.querySelectorAll('input[type="checkbox"]:checked')
+        ).map(function (cb) { return cb.value; });
+
+        drinksHidden.value = checked.length ? checked.join(', ') : 'Не выбрано';
+    }
+
+    ['input', 'change'].forEach(function (evt) {
+        drinksGroup.addEventListener(evt, syncDrinks);
+    });
+    syncDrinks();
+})();
 
 /* АНКЕТА — успешная отправка Pageclip */
 (function initGuestForm() {
