@@ -11,11 +11,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
-<!-- ✅ Шаг 2: Стили Pageclip (уже подключены) -->
+<!-- Шаг 2: Таблица стилей Pageclip в HEAD -->
 <link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen">
 
 <style>
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
@@ -699,25 +698,6 @@ input:focus, textarea:focus, select:focus, button:focus {
 }
 .guest-success.is-visible { display: block; }
 
-/* СКРЫТИЕ АРТЕФАКТОВ PAGECLIP */
-.pageclip-overlay,
-.pageclip-thankyou,
-.pageclip-form--success,
-.pageclip-form__success,
-div[data-pageclip-target="thankyou"],
-div[data-pageclip-target="overlay"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    position: static !important;
-}
-
 /* КОНТАКТЫ */
 .contacts-section { width: 100%; background: #c3def9; color: #2a1f22; padding: 40px 22px 50px; text-align: center; }
 .contacts-container { width: 100%; max-width: 900px; margin: 0 auto; }
@@ -812,7 +792,6 @@ div[data-pageclip-target="overlay"] {
     .contacts-bottom { font-size: 20px; margin-top: 30px; }
     .contacts-text { font-size: 14px; line-height: 1.8; }
 }
-
 </style>
 </head>
 
@@ -978,15 +957,14 @@ div[data-pageclip-target="overlay"] {
             Это поможет нам подготовить для вас незабываемый праздник.
         </p>
 
-        <!-- ✅ Шаг 3: Форма Pageclip с вашим НОВЫМ URL из скриншота -->
+        <!-- Шаг 3: Форма Pageclip -->
         <form
-            action="https://send.pageclip.co/mtRDbc03EfLccdcjfSVsNofu4mUlVvyI/Answers"
+            action="https://send.pageclip.co/mtvLcDTwcI0zEpu1LxzuJiO1c98EkEmM/Answers"
             class="guest-form pageclip-form"
             method="post"
             id="guestForm"
         >
 
-            <!-- Имя и фамилия -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Ваше имя и фамилия</legend>
                 <input
@@ -999,7 +977,6 @@ div[data-pageclip-target="overlay"] {
                 >
             </fieldset>
 
-            <!-- Присутствие -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Сможете ли вы присутствовать?</legend>
                 <div class="guest-options">
@@ -1014,7 +991,6 @@ div[data-pageclip-target="overlay"] {
                 </div>
             </fieldset>
 
-            <!-- Напитки -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Какие напитки вы предпочитаете?</legend>
                 <div class="guest-options" id="drinksGroup">
@@ -1046,7 +1022,6 @@ div[data-pageclip-target="overlay"] {
                 <input type="hidden" name="Напитки" id="drinksHidden" value="Не выбрано">
             </fieldset>
 
-            <!-- Аллергии -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Аллергии и особенности питания</legend>
                 <input
@@ -1057,7 +1032,6 @@ div[data-pageclip-target="overlay"] {
                 >
             </fieldset>
 
-            <!-- Пожелания -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Есть ли у вас пожелания?</legend>
                 <input
@@ -1110,11 +1084,10 @@ div[data-pageclip-target="overlay"] {
     </div>
 </section>
 
-<!-- ✅ Шаг 1: Скрипт Pageclip перед закрывающим тегом </body> -->
+<!-- Шаг 1: Скрипт Pageclip перед закрывающим тегом body -->
 <script src="https://s.pageclip.co/v1/pageclip.js" charset="utf-8"></script>
 
 <script>
-
 /* МУЗЫКА */
 const music = document.getElementById('backgroundMusic');
 music.volume = 0.4;
@@ -1239,48 +1212,21 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
     const guestSuccess = document.getElementById('guestSuccess');
     if (!guestForm || !guestSuccess) return;
 
-    let handled = false;
-
-    function purgePageclipArtifacts() {
-        document.querySelectorAll(
-            '.pageclip-overlay, .pageclip-thankyou, .pageclip-form--success, .pageclip-form__success, div[data-pageclip-target="thankyou"], div[data-pageclip-target="overlay"]'
-        ).forEach(function (el) {
-            el.style.display = 'none';
-            el.style.visibility = 'hidden';
-            setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 50);
-        });
-        document.body.style.overflow = '';
-        document.documentElement.style.overflow = '';
-    }
-
-    function showSuccess() {
-        if (handled) return;
-        handled = true;
-        guestForm.style.display = 'none';
-        guestForm.setAttribute('hidden', '');
-        guestSuccess.classList.add('is-visible');
-        guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        purgePageclipArtifacts();
-        setTimeout(purgePageclipArtifacts, 100);
-        setTimeout(purgePageclipArtifacts, 500);
-    }
-
-    guestForm.addEventListener('pageclip-form-submit', function (e) {
-        if (e.detail && e.detail.success) {
-            showSuccess();
+    // Слушаем официальное событие успешной отправки от Pageclip
+    window.addEventListener('pageclip-form-success', function(event) {
+        // Если событие пришло именно от нашей формы
+        if (event.detail.form === guestForm) {
+            guestForm.style.display = 'none';
+            guestForm.setAttribute('hidden', '');
+            guestSuccess.classList.add('is-visible');
+            guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // На всякий случай убираем фон, если Pageclip его добавил
+            document.body.style.overflow = '';
+            document.documentElement.style.overflow = '';
         }
     });
-
-    const obs = new MutationObserver(function () {
-        if (guestForm.classList.contains('pageclip-form--success') ||
-            guestForm.classList.contains('pageclip-form__success')) {
-            showSuccess();
-            obs.disconnect();
-        }
-    });
-    obs.observe(guestForm, { attributes: true, childList: true, subtree: true });
 })();
-
 </script>
 
 </body>
