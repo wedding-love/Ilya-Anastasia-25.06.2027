@@ -978,7 +978,9 @@ div[data-pageclip-target="overlay"] {
             Это поможет нам подготовить для вас незабываемый праздник.
         </p>
 
-        <!-- Шаг 3: Форма Pageclip -->
+        <!-- Шаг 3: Форма Pageclip.
+             Порядок колонок в админке:
+             Имя и фамилия | Присутствие | Напитки | Аллергии | Пожелания -->
         <form
             action="https://send.pageclip.co/mtvLcDTwcI0zEpu1LxzuJiO1c98EkEmM/Answers"
             class="guest-form pageclip-form"
@@ -986,6 +988,7 @@ div[data-pageclip-target="overlay"] {
             id="guestForm"
         >
 
+            <!-- 1. Гость (первая колонка) -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Ваше имя и фамилия</legend>
                 <input
@@ -998,6 +1001,7 @@ div[data-pageclip-target="overlay"] {
                 >
             </fieldset>
 
+            <!-- 2. Присутствие -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Сможете ли вы присутствовать?</legend>
                 <div class="guest-options">
@@ -1012,6 +1016,7 @@ div[data-pageclip-target="overlay"] {
                 </div>
             </fieldset>
 
+            <!-- 3. Напитки (собираются в одно скрытое поле) -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Какие напитки вы предпочитаете?</legend>
                 <div class="guest-options" id="drinksGroup">
@@ -1043,6 +1048,7 @@ div[data-pageclip-target="overlay"] {
                 <input type="hidden" name="Напитки" id="drinksHidden" value="Не выбрано">
             </fieldset>
 
+            <!-- 4. Аллергии -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Аллергии и особенности питания</legend>
                 <input
@@ -1053,6 +1059,7 @@ div[data-pageclip-target="overlay"] {
                 >
             </fieldset>
 
+            <!-- 5. Пожелания -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Есть ли у вас пожелания?</legend>
                 <input
@@ -1239,12 +1246,12 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
     function showSuccess() {
         if (handled) return;
         handled = true;
-        
+
         guestForm.style.display = 'none';
         guestForm.setAttribute('hidden', '');
         guestSuccess.classList.add('is-visible');
         guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        
+
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
     }
