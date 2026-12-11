@@ -984,37 +984,37 @@ div[data-pageclip-target="overlay"] {
             id="guestForm"
         >
 
-            <!-- 1. Имя и фамилия -->
+            <!-- Имя и фамилия -->
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">1. Ваше имя и фамилия</legend>
+                <legend class="guest-question-title">Ваше имя и фамилия</legend>
                 <input
                     class="guest-input"
                     type="text"
-                    name="1 - Имя и фамилия"
+                    name="Имя и фамилия"
                     placeholder="Введите ваше имя"
                     autocomplete="name"
                     required
                 >
             </fieldset>
 
-            <!-- 2. Присутствие -->
+            <!-- Присутствие -->
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">2. Сможете ли вы присутствовать?</legend>
+                <legend class="guest-question-title">Сможете ли вы присутствовать?</legend>
                 <div class="guest-options">
                     <label class="guest-option">
-                        <input type="radio" name="2 - Присутствие" value="Да, приду" required>
+                        <input type="radio" name="Присутствие" value="Да, приду" required>
                         Да, приду
                     </label>
                     <label class="guest-option">
-                        <input type="radio" name="2 - Присутствие" value="К сожалению, не смогу">
+                        <input type="radio" name="Присутствие" value="К сожалению, не смогу">
                         К сожалению, не смогу
                     </label>
                 </div>
             </fieldset>
 
-            <!-- 3. Напитки -->
+            <!-- Напитки -->
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">3. Какие напитки вы предпочитаете?</legend>
+                <legend class="guest-question-title">Какие напитки вы предпочитаете?</legend>
                 <div class="guest-options" id="drinksGroup">
                     <label class="guest-option">
                         <input type="checkbox" value="Шампанское">
@@ -1041,27 +1041,27 @@ div[data-pageclip-target="overlay"] {
                         Безалкогольные
                     </label>
                 </div>
-                <input type="hidden" name="3 - Напитки" id="drinksHidden" value="Не выбрано">
+                <input type="hidden" name="Напитки" id="drinksHidden" value="Не выбрано">
             </fieldset>
 
-            <!-- 4. Аллергии -->
+            <!-- Аллергии -->
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">4. Аллергии и особенности питания</legend>
+                <legend class="guest-question-title">Аллергии и особенности питания</legend>
                 <input
                     class="guest-input"
                     type="text"
-                    name="4 - Аллергии"
+                    name="Аллергии"
                     placeholder="Аллергии (необязательно)"
                 >
             </fieldset>
 
-            <!-- 5. Пожелания -->
+            <!-- Пожелания -->
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">5. Есть ли у вас пожелания?</legend>
+                <legend class="guest-question-title">Есть ли у вас пожелания?</legend>
                 <input
                     class="guest-input"
                     type="text"
-                    name="5 - Пожелания"
+                    name="Пожелания"
                     placeholder="Пожелания (необязательно)"
                 >
             </fieldset>
@@ -1210,7 +1210,7 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
     }, { passive: true });
 }
 
-/* ✅ СБОР ВЫБРАННЫХ НАПИТКОВ В ОДНО ПОЛЕ */
+/* СБОР ВЫБРАННЫХ НАПИТКОВ В ОДНО ПОЛЕ */
 (function initDrinksField() {
     const drinksGroup = document.getElementById('drinksGroup');
     const drinksHidden = document.getElementById('drinksHidden');
