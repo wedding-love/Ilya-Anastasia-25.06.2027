@@ -11,22 +11,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
-<!-- Стили Pageclip -->
+<!-- Шаг 2: Стили Pageclip -->
 <link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen">
 
 <style>
 
-/* ОСНОВА */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
     width: 100%;
@@ -36,14 +27,11 @@ body {
     font-family: 'Montserrat', sans-serif;
 }
 
-button, a {
-    -webkit-tap-highlight-color: transparent;
-}
+button, a { -webkit-tap-highlight-color: transparent; }
 
 /* =========================
    ПЕРВЫЙ ЭКРАН
 ========================= */
-
 .hero {
     position: relative;
     width: 100%;
@@ -70,13 +58,7 @@ button, a {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(0,0,0,.05),
-        rgba(0,0,0,.08) 40%,
-        rgba(0,0,0,.30) 65%,
-        rgba(0,0,0,.68)
-    );
+    background: linear-gradient(to bottom, rgba(0,0,0,.05), rgba(0,0,0,.08) 40%, rgba(0,0,0,.30) 65%, rgba(0,0,0,.68));
     z-index: 1;
 }
 
@@ -107,8 +89,6 @@ button, a {
     line-height: 1.05;
     white-space: nowrap;
 }
-
-/* СТРЕЛКА */
 
 .scroll {
     position: absolute;
@@ -156,17 +136,11 @@ button, a {
     animation: arrowMove 1.8s ease-in-out infinite;
 }
 
-.scroll-text {
-    font-size: 14px;
-    font-weight: 300;
-    white-space: nowrap;
-}
+.scroll-text { font-size: 14px; font-weight: 300; white-space: nowrap; }
 
 /* =========================
-   ВТОРОЙ ЭКРАН (ГОЛУБОЙ)
    ПРИГЛАШЕНИЕ
 ========================= */
-
 .invitation {
     width: 100%;
     min-height: 100vh;
@@ -187,11 +161,7 @@ button, a {
     color: #2a1f22;
 }
 
-.invitation-intro {
-    font-size: clamp(17px, 2.1vw, 28px);
-    font-weight: 300;
-    line-height: 1.9;
-}
+.invitation-intro { font-size: clamp(17px, 2.1vw, 28px); font-weight: 300; line-height: 1.9; }
 
 .wedding-date {
     font-family: 'Cormorant Garamond', serif;
@@ -203,22 +173,14 @@ button, a {
     color: #50050c;
 }
 
-.invitation-caption {
-    font-size: clamp(17px, 2.1vw, 28px);
-    font-weight: 300;
-    line-height: 1.6;
-}
+.invitation-caption { font-size: clamp(17px, 2.1vw, 28px); font-weight: 300; line-height: 1.6; }
 
-/* =========================
-   LOCATION (БОРДОВЫЙ)
-========================= */
-
+/* LOCATION */
 .location {
     width: 100%;
     min-height: 0;
     margin: 40px 0 0;
     padding: clamp(30px, 4vw, 50px) 30px;
-    border-radius: 0;
     background: #50050c;
     color: #fff;
     display: flex;
@@ -237,28 +199,23 @@ button, a {
     margin-bottom: 20px;
 }
 
-.location-name,
-.location-address {
+.location-name, .location-address {
     max-width: 700px;
     font-size: clamp(17px, 2.2vw, 29px);
     font-weight: 300;
     line-height: 1.7;
 }
 
-.location-address {
-    margin-top: 3px;
-}
+.location-address { margin-top: 3px; }
 
 .route-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 0;
     width: min(350px, 100%);
     min-height: 68px;
     padding: 20px 35px;
     margin-top: 25px;
-    border-radius: 0;
     background: #c3def9;
     color: #50050c;
     font-size: 19px;
@@ -268,27 +225,11 @@ button, a {
     transition: background .3s ease, color .3s ease;
 }
 
-.route-button:hover {
-    background: #9ae7fe;
-    color: #00407c;
-}
+.route-button:hover { background: #9ae7fe; color: #00407c; }
 
-/* =========================
-   ПРОГРАММА ДНЯ (ГОЛУБОЙ)
-========================= */
-
-.program-section {
-    width: 100%;
-    background: #c3def9;
-    padding: 40px 4% 70px;
-    color: #2a1f22;
-}
-
-.program-container {
-    width: 100%;
-    max-width: 1250px;
-    margin: 0 auto;
-}
+/* ПРОГРАММА */
+.program-section { width: 100%; background: #c3def9; padding: 40px 4% 70px; color: #2a1f22; }
+.program-container { width: 100%; max-width: 1250px; margin: 0 auto; }
 
 .program-title {
     font-family: 'Cormorant Garamond', serif;
@@ -310,16 +251,8 @@ button, a {
     margin-bottom: 55px;
 }
 
-.program-line {
-    width: 100%;
-    height: 1px;
-    background: #50050c;
-    margin-top: 28px;
-}
-
-.program-info {
-    min-width: 0;
-}
+.program-line { width: 100%; height: 1px; background: #50050c; margin-top: 28px; }
+.program-info { min-width: 0; }
 
 .program-time {
     font-family: 'Cormorant Garamond', serif;
@@ -330,17 +263,9 @@ button, a {
     color: #50050c;
 }
 
-.program-description {
-    font-size: clamp(16px, 2vw, 26px);
-    font-weight: 300;
-    line-height: 1.8;
-    color: #333;
-}
+.program-description { font-size: clamp(16px, 2vw, 26px); font-weight: 300; line-height: 1.8; color: #333; }
 
-/* =========================
-   ДРЕСС-КОД (БОРДОВЫЙ)
-========================= */
-
+/* ДРЕСС-КОД */
 .dresscode-section {
     position: relative;
     width: 100%;
@@ -362,14 +287,7 @@ button, a {
     pointer-events: none;
 }
 
-.dresscode-container {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
-    text-align: center;
-}
+.dresscode-container { position: relative; z-index: 1; width: 100%; max-width: 1000px; margin: 0 auto; text-align: center; }
 
 .dresscode-title {
     font-family: 'Cormorant Garamond', serif;
@@ -381,36 +299,11 @@ button, a {
     margin-bottom: 30px;
 }
 
-.dresscode-decoration {
-    width: 75px;
-    height: 1px;
-    background: #c3def9;
-    margin: 0 auto 35px;
-}
+.dresscode-decoration { width: 75px; height: 1px; background: #c3def9; margin: 0 auto 35px; }
+.dresscode-text { max-width: 670px; margin: 0 auto; font-size: clamp(16px, 2vw, 23px); font-weight: 300; line-height: 1.9; color: rgba(255,255,255,.92); }
 
-.dresscode-text {
-    max-width: 670px;
-    margin: 0 auto;
-    font-size: clamp(16px, 2vw, 23px);
-    font-weight: 300;
-    line-height: 1.9;
-    color: rgba(255,255,255,.92);
-}
-
-.dresscode-palette {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: clamp(18px, 4vw, 42px);
-    margin: 40px auto 25px;
-}
-
-.palette-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
-}
+.dresscode-palette { display: flex; justify-content: center; align-items: center; gap: clamp(18px, 4vw, 42px); margin: 40px auto 25px; }
+.palette-item { display: flex; flex-direction: column; align-items: center; }
 
 .palette-circle {
     width: clamp(48px, 7vw, 76px);
@@ -420,10 +313,7 @@ button, a {
     transition: transform .4s ease;
 }
 
-.palette-item:hover .palette-circle {
-    transform: translateY(-6px);
-}
-
+.palette-item:hover .palette-circle { transform: translateY(-6px); }
 .palette-1 { background: #9ae7fe; }
 .palette-2 { background: #00407c; }
 .palette-3 { background: #fed1fe; }
@@ -439,13 +329,9 @@ button, a {
     color: rgba(195,222,249,.7);
 }
 
-/* =========================
-   ТАЙМЕР (ГОЛУБОЙ)
-========================= */
-
+/* ТАЙМЕР */
 .countdown-section {
     width: 100%;
-    min-height: 0;
     padding: 40px 20px 45px;
     background: #c3def9;
     display: flex;
@@ -464,21 +350,8 @@ button, a {
     color: #50050c;
 }
 
-.countdown {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    max-width: 720px;
-}
-
-.countdown-item {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+.countdown { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 720px; }
+.countdown-item { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
 
 .countdown-number {
     font-family: 'Cormorant Garamond', serif;
@@ -498,29 +371,11 @@ button, a {
     color: #2f4f7f;
 }
 
-.countdown-divider {
-    width: 1px;
-    height: 55px;
-    background: rgba(80, 5, 12, 0.3);
-    flex-shrink: 0;
-    margin: 0 12px;
-}
+.countdown-divider { width: 1px; height: 55px; background: rgba(80, 5, 12, 0.3); flex-shrink: 0; margin: 0 12px; }
 
-/* =========================
-   СЛАЙДЕР С ФОТО (БОРДОВЫЙ)
-========================= */
-
-.gallery-section {
-    width: 100%;
-    background: #50050c;
-    padding: 0;
-}
-
-.gallery-container {
-    width: 100%;
-    max-width: none;
-    margin: 0 auto;
-}
+/* СЛАЙДЕР */
+.gallery-section { width: 100%; background: #50050c; padding: 0; }
+.gallery-container { width: 100%; margin: 0 auto; }
 
 .gallery-viewport {
     position: relative;
@@ -540,18 +395,8 @@ button, a {
     will-change: transform;
 }
 
-.gallery-slide {
-    flex: 0 0 100%;
-    width: 100%;
-    height: 100%;
-}
-
-.gallery-slide img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+.gallery-slide { flex: 0 0 100%; width: 100%; height: 100%; }
+.gallery-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .gallery-arrow {
     position: absolute;
@@ -579,7 +424,6 @@ button, a {
 
 .gallery-prev { left: 4px; }
 .gallery-next { right: 4px; }
-
 .gallery-prev::before { transform: translate(-30%, -50%) rotate(-135deg); }
 .gallery-next::before { transform: translate(-70%, -50%) rotate(45deg); }
 
@@ -604,20 +448,10 @@ button, a {
     transition: background .3s ease;
 }
 
-.gallery-dot.active {
-    background: #c3def9;
-}
+.gallery-dot.active { background: #c3def9; }
 
-/* =========================
-   ПОЖЕЛАНИЯ (ГОЛУБОЙ)
-========================= */
-
-.gifts-section {
-    width: 100%;
-    background: #c3def9;
-    color: #2a1f22;
-    padding: 40px 20px;
-}
+/* ПОЖЕЛАНИЯ */
+.gifts-section { width: 100%; background: #c3def9; color: #2a1f22; padding: 40px 20px; }
 
 .gifts-title {
     font-family: 'Cormorant Garamond', serif;
@@ -640,52 +474,30 @@ button, a {
     margin: 0 auto 18px;
 }
 
-.gifts-text:last-child {
-    margin-bottom: 0;
-}
+.gifts-text:last-child { margin-bottom: 0; }
 
-/* =========================
-   АНИМАЦИИ ПОЯВЛЕНИЯ
-========================= */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: opacity 1s ease, transform 1s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
+/* АНИМАЦИИ */
+.reveal { opacity: 0; transform: translateY(35px); transition: opacity 1s ease, transform 1s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
 
 .subtitle.reveal { transition-delay: .2s; }
-.names.reveal    { transition-delay: .4s; }
-
+.names.reveal { transition-delay: .4s; }
 .program-item:nth-child(2) { transition-delay: .1s; }
 .program-item:nth-child(3) { transition-delay: .2s; }
 .program-item:nth-child(4) { transition-delay: .3s; }
 .program-item:nth-child(5) { transition-delay: .4s; }
 .program-item:nth-child(6) { transition-delay: .5s; }
-
-.guest-title.reveal  { transition-delay: 0s; }
-.guest-intro.reveal  { transition-delay: .08s; }
+.guest-title.reveal { transition-delay: 0s; }
+.guest-intro.reveal { transition-delay: .08s; }
 
 #guestForm .guest-question:nth-of-type(1).reveal { transition-delay: .16s; }
 #guestForm .guest-question:nth-of-type(2).reveal { transition-delay: .24s; }
 #guestForm .guest-question:nth-of-type(3).reveal { transition-delay: .32s; }
 #guestForm .guest-question:nth-of-type(4).reveal { transition-delay: .40s; }
 #guestForm .guest-question:nth-of-type(5).reveal { transition-delay: .48s; }
-
 #guestForm .guest-submit.reveal { transition-delay: .56s; }
 
-/* =========================
-   АНИМАЦИИ
-========================= */
-
-@keyframes fadeIn {
-    to { opacity: 1; }
-}
+@keyframes fadeIn { to { opacity: 1; } }
 
 @keyframes photoAppear {
     from { opacity: 0; transform: scale(1.08); }
@@ -702,322 +514,93 @@ button, a {
     50%      { transform: translateY(6px) rotate(45deg); }
 }
 
-/* =========================
-   ПЛАНШЕТЫ
-========================= */
-
 @media (min-width: 601px) and (max-width: 1024px) {
-    .program-item {
-        grid-template-columns: 22% 1fr;
-        column-gap: 25px;
-    }
-
-    .dresscode-section {
-        min-height: 500px;
-    }
+    .program-item { grid-template-columns: 22% 1fr; column-gap: 25px; }
+    .dresscode-section { min-height: 500px; }
 }
 
-/* =========================
-   МОБИЛЬНЫЕ УСТРОЙСТВА
-========================= */
-
 @media (max-width: 600px) {
-
     .hero { min-height: 550px; }
-
-    .hero-content {
-        top: 66%;
-        padding: 0 10px;
-    }
-
+    .hero-content { top: 66%; padding: 0 10px; }
     .subtitle { font-size: 25px; }
-
-    .names {
-        font-size: clamp(34px, 8.8vw, 52px);
-        letter-spacing: -1px;
-    }
-
+    .names { font-size: clamp(34px, 8.8vw, 52px); letter-spacing: -1px; }
     .scroll { bottom: calc(6% + env(safe-area-inset-bottom)); }
     .scroll-line { height: 48px; margin-bottom: 25px; }
     .scroll-arrow { top: 40px; }
     .scroll-text { font-size: 12px; }
-
-    /* ПРИГЛАШЕНИЕ */
-
-    .invitation {
-        padding: 35px 0 0;
-        min-height: auto;
-    }
-
+    .invitation { padding: 35px 0 0; min-height: auto; }
     .invitation-text { padding: 0 15px; }
-
-    .invitation-intro,
-    .invitation-caption {
-        font-size: clamp(16px, 4.2vw, 21px);
-    }
-
+    .invitation-intro, .invitation-caption { font-size: clamp(16px, 4.2vw, 21px); }
     .invitation-intro { line-height: 1.85; }
-
-    .wedding-date {
-        font-size: clamp(37px, 9vw, 53px);
-        margin: 17px 0;
-    }
-
-    /* LOCATION */
-
-    .location {
-        width: 100%;
-        margin: 40px 0 0;
-        padding: 40px 20px;
-        min-height: 0;
-        border-radius: 0;
-    }
-
-    .location-title {
-        font-size: 48px;
-        margin-bottom: 22px;
-    }
-
-    .location-name,
-    .location-address {
-        font-size: 16px;
-        line-height: 1.65;
-    }
-
-    .route-button {
-        min-height: 60px;
-        font-size: 13px;
-        padding: 15px 20px;
-        margin-top: 25px;
-    }
-
-    /* ТАЙМЕР */
-
-    .countdown-section {
-        min-height: 0;
-        padding: 35px 12px 40px;
-    }
-
-    .countdown-title {
-        font-size: clamp(31px, 8vw, 39px);
-        margin-bottom: 25px;
-    }
-
+    .wedding-date { font-size: clamp(37px, 9vw, 53px); margin: 17px 0; }
+    .location { width: 100%; margin: 40px 0 0; padding: 40px 20px; min-height: 0; }
+    .location-title { font-size: 48px; margin-bottom: 22px; }
+    .location-name, .location-address { font-size: 16px; line-height: 1.65; }
+    .route-button { min-height: 60px; font-size: 13px; padding: 15px 20px; margin-top: 25px; }
+    .countdown-section { padding: 35px 12px 40px; }
+    .countdown-title { font-size: clamp(31px, 8vw, 39px); margin-bottom: 25px; }
     .countdown-number { font-size: clamp(39px, 11vw, 58px); }
-
-    .countdown-label {
-        font-size: 9px;
-        letter-spacing: .5px;
-        margin-top: 9px;
-    }
-
-    .countdown-divider {
-        height: 38px;
-        margin: 0 5px;
-    }
-
-    /* ПРОГРАММА */
-
+    .countdown-label { font-size: 9px; letter-spacing: .5px; margin-top: 9px; }
+    .countdown-divider { height: 38px; margin: 0 5px; }
     .program-section { padding: 35px 20px 50px; }
-
-    .program-title {
-        font-size: 42px;
-        letter-spacing: -0.5px;
-        margin: 0 0 35px;
-    }
-
-    .program-item {
-        grid-template-columns: 1fr;
-        gap: 15px;
-        margin-bottom: 42px;
-    }
-
-    .program-line {
-        width: 65px;
-        margin-top: 0;
-    }
-
-    .program-time {
-        font-size: clamp(39px, 10vw, 55px);
-        margin-bottom: 8px;
-    }
-
-    .program-description {
-        font-size: 15px;
-        line-height: 1.8;
-    }
-
-    /* ДРЕСС-КОД */
-
-    .dresscode-section {
-        min-height: 420px;
-        padding: 50px 25px;
-    }
-
+    .program-title { font-size: 42px; letter-spacing: -0.5px; margin: 0 0 35px; }
+    .program-item { grid-template-columns: 1fr; gap: 15px; margin-bottom: 42px; }
+    .program-line { width: 65px; margin-top: 0; }
+    .program-time { font-size: clamp(39px, 10vw, 55px); margin-bottom: 8px; }
+    .program-description { font-size: 15px; line-height: 1.8; }
+    .dresscode-section { min-height: 420px; padding: 50px 25px; }
     .dresscode-section::before { inset: 14px; }
-
-    .dresscode-title {
-        font-size: clamp(57px, 14vw, 78px);
-        letter-spacing: -1px;
-        margin-bottom: 25px;
-    }
-
+    .dresscode-title { font-size: clamp(57px, 14vw, 78px); letter-spacing: -1px; margin-bottom: 25px; }
     .dresscode-decoration { margin-bottom: 28px; }
-
-    .dresscode-text {
-        font-size: 15px;
-        line-height: 1.9;
-        max-width: 400px;
-    }
-
-    .dresscode-palette {
-        gap: clamp(12px, 4vw, 22px);
-        margin: 40px auto 25px;
-    }
-
-    .palette-circle {
-        width: clamp(43px, 12vw, 59px);
-        height: clamp(43px, 12vw, 59px);
-    }
-
-    .palette-item { gap: 0; }
-
-    .dresscode-note {
-        margin-top: 28px;
-        font-size: 10px;
-        letter-spacing: 1.3px;
-    }
-
-    /* СЛАЙДЕР */
-
+    .dresscode-text { font-size: 15px; line-height: 1.9; max-width: 400px; }
+    .dresscode-palette { gap: clamp(12px, 4vw, 22px); margin: 40px auto 25px; }
+    .palette-circle { width: clamp(43px, 12vw, 59px); height: clamp(43px, 12vw, 59px); }
+    .dresscode-note { margin-top: 28px; font-size: 10px; letter-spacing: 1.3px; }
     .gallery-section { padding: 0; }
-
-    .gallery-viewport {
-        height: 60vh;
-        max-height: 560px;
-        min-height: 280px;
-    }
-
-    .gallery-arrow {
-        width: 44px;
-        height: 44px;
-    }
-
-    .gallery-arrow::before {
-        width: 10px;
-        height: 10px;
-    }
-
+    .gallery-viewport { height: 60vh; max-height: 560px; min-height: 280px; }
+    .gallery-arrow { width: 44px; height: 44px; }
+    .gallery-arrow::before { width: 10px; height: 10px; }
     .gallery-prev { left: 0; }
     .gallery-next { right: 0; }
-
-    /* ПОЖЕЛАНИЯ */
-
     .gifts-section { padding: 30px 20px; }
-
     .gifts-title { font-size: 58px; }
-
-    /* АНКЕТА */
-
-    .guest-section {
-        padding: 40px 22px 40px;
-    }
-
+    .guest-section { padding: 40px 22px 40px; }
     .guest-title { font-size: 58px; }
-
-    .guest-intro {
-        margin-bottom: 40px;
-    }
-
+    .guest-intro { margin-bottom: 40px; }
     .guest-form { gap: 36px; }
-
-    /* ГОСТЕВОЙ ТЕКСТ — КАК ОПИСАНИЕ ТАЙМИНГА */
-
-    .guest-intro,
-    .gifts-text {
-        font-size: 15px;
-        line-height: 1.8;
-    }
+    .guest-intro, .gifts-text { font-size: 15px; line-height: 1.8; }
 }
 
-/* МАЛЕНЬКИЕ ТЕЛЕФОНЫ */
-
 @media (max-width: 360px) {
-
     .names { font-size: 32px; }
     .subtitle { font-size: 22px; }
     .wedding-date { font-size: 34px; }
-
-    .location {
-        padding: 35px 15px;
-        margin-top: 30px;
-    }
-
+    .location { padding: 35px 15px; margin-top: 30px; }
     .location-title { font-size: 42px; }
-
     .countdown-number { font-size: 34px; }
     .countdown-divider { margin: 0 3px; }
     .countdown-label { font-size: 8px; }
-
-    .program-section {
-        padding-left: 16px;
-        padding-right: 16px;
-    }
-
+    .program-section { padding-left: 16px; padding-right: 16px; }
     .program-title { font-size: 36px; }
     .program-time { font-size: 37px; }
     .program-description { font-size: 14px; }
-
     .dresscode-palette { gap: 10px; }
-
-    .palette-circle {
-        width: 43px;
-        height: 43px;
-    }
-
-    /* ГОСТЕВОЙ ТЕКСТ — КАК ОПИСАНИЕ ТАЙМИНГА */
-
-    .guest-intro,
-    .gifts-text {
-        font-size: 14px;
-        line-height: 1.8;
-    }
+    .palette-circle { width: 43px; height: 43px; }
+    .guest-intro, .gifts-text { font-size: 14px; line-height: 1.8; }
 }
 
-/* ОТКЛЮЧЕНИЕ АНИМАЦИЙ ПО ЗАПРОСУ */
-
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
     }
-
-    .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
+    .reveal { opacity: 1; transform: none; transition: none; }
 }
 
-/* =========================
-   АНКЕТА ГОСТЯ (БОРДОВЫЙ)
-========================= */
-
-.guest-section {
-    width: 100%;
-    background: #50050c;
-    color: #fff;
-    padding: 50px 20px 50px;
-}
-
-.guest-container {
-    width: 100%;
-    max-width: 720px;
-    margin: 0 auto;
-}
+/* АНКЕТА */
+.guest-section { width: 100%; background: #50050c; color: #fff; padding: 50px 20px 50px; }
+.guest-container { width: 100%; max-width: 720px; margin: 0 auto; }
 
 .guest-title {
     font-family: 'Cormorant Garamond', serif;
@@ -1038,20 +621,9 @@ button, a {
     margin-bottom: 55px;
 }
 
-.guest-form {
-    display: flex;
-    flex-direction: column;
-    gap: 42px;
-}
+.guest-form { display: flex; flex-direction: column; gap: 42px; }
+.guest-question { border: none; padding: 0; margin: 0; min-width: 0; }
 
-.guest-question {
-    border: none;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
-}
-
-/* Вопросы анкеты — помещаются в одну строку */
 .guest-question-title {
     display: block;
     width: 100%;
@@ -1063,11 +635,7 @@ button, a {
     white-space: nowrap;
 }
 
-.guest-options {
-    display: flex;
-    flex-direction: column;
-    gap: 17px;
-}
+.guest-options { display: flex; flex-direction: column; gap: 17px; }
 
 .guest-option {
     display: flex;
@@ -1094,13 +662,8 @@ button, a {
     background: transparent;
 }
 
-.guest-option input[type="checkbox"] {
-    border-radius: 0;
-}
-
-.guest-option input:checked {
-    border-color: #c3def9;
-}
+.guest-option input[type="checkbox"] { border-radius: 0; }
+.guest-option input:checked { border-color: #c3def9; }
 
 .guest-option input:checked::after {
     content: "";
@@ -1136,17 +699,11 @@ button, a {
     font-weight: 300;
     outline: none;
     background: transparent;
-    border-radius: 0;
     color: #fff;
 }
 
-.guest-input:focus {
-    border-bottom-color: #c3def9;
-}
-
-.guest-input::placeholder {
-    color: rgba(255,255,255,0.4);
-}
+.guest-input:focus { border-bottom-color: #c3def9; }
+.guest-input::placeholder { color: rgba(255,255,255,0.4); }
 
 .guest-submit {
     width: 100%;
@@ -1156,7 +713,6 @@ button, a {
     background: #c3def9;
     color: #50050c;
     border: none;
-    border-radius: 0;
     font-family: 'Montserrat', sans-serif;
     font-size: 13px;
     font-weight: 400;
@@ -1165,9 +721,7 @@ button, a {
     transition: background .3s ease;
 }
 
-.guest-submit:hover {
-    background: #9ae7fe;
-}
+.guest-submit:hover { background: #9ae7fe; }
 
 .guest-success {
     display: none;
@@ -1179,14 +733,7 @@ button, a {
     color: #c3def9;
 }
 
-</style>
-
-<style>
-/* =========================
-   КОНТАКТЫ (ГОЛУБОЙ ФОН)
-   Идеально ровная сетка 3 в ряд
-========================= */
-
+/* КОНТАКТЫ */
 .contacts-section {
     width: 100%;
     background: #c3def9;
@@ -1195,11 +742,7 @@ button, a {
     text-align: center;
 }
 
-.contacts-container {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-}
+.contacts-container { width: 100%; max-width: 900px; margin: 0 auto; }
 
 .contacts-title {
     font-family: 'Cormorant Garamond', serif;
@@ -1221,21 +764,18 @@ button, a {
     color: #333;
 }
 
-/* Сетка: строго 3 колонки на любом экране */
 .contacts-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(5px, 1.5vw, 20px);
     max-width: 100%;
     margin: 0 auto;
-    align-items: stretch;
 }
 
 .contact-person {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
     padding: clamp(12px, 2vw, 25px) 2px;
     border-top: 1px solid rgba(80, 5, 12, 0.2);
 }
@@ -1268,10 +808,7 @@ button, a {
     white-space: nowrap;
 }
 
-.contact-phone:hover {
-    color: #3a0308;
-    border-color: #3a0308;
-}
+.contact-phone:hover { color: #3a0308; border-color: #3a0308; }
 
 .contact-telegram {
     display: inline-block;
@@ -1285,10 +822,7 @@ button, a {
     white-space: nowrap;
 }
 
-.contact-telegram:hover {
-    color: #50050c;
-    border-color: #50050c;
-}
+.contact-telegram:hover { color: #50050c; border-color: #50050c; }
 
 .contacts-bottom {
     margin-top: 45px;
@@ -1299,24 +833,10 @@ button, a {
 }
 
 @media (max-width: 600px) {
-    .contacts-section {
-        padding: 35px 12px 45px;
-    }
-
-    .contacts-text {
-        font-size: 15px;
-        line-height: 1.8;
-        margin-bottom: 30px;
-    }
-
-    .contacts-grid {
-        gap: 5px;
-    }
-
-    .contacts-bottom {
-        font-size: 23px;
-        margin-top: 35px;
-    }
+    .contacts-section { padding: 35px 12px 45px; }
+    .contacts-text { font-size: 15px; line-height: 1.8; margin-bottom: 30px; }
+    .contacts-grid { gap: 5px; }
+    .contacts-bottom { font-size: 23px; margin-top: 35px; }
 }
 
 @media (max-width: 360px) {
@@ -1326,116 +846,70 @@ button, a {
     .contacts-bottom { font-size: 20px; margin-top: 30px; }
     .contacts-text { font-size: 14px; line-height: 1.8; }
 }
-</style>
 
+/* Скрываем артефакты Pageclip на всякий случай */
+.pageclip-overlay,
+.pageclip-thankyou,
+div[data-pageclip-target="thankyou"],
+div[data-pageclip-target="overlay"] {
+    display: none !important;
+}
+
+</style>
 </head>
 
 <body>
 
-<!-- ФОНОВАЯ МУЗЫКА (без кнопки) -->
 <audio id="backgroundMusic" loop preload="auto">
     <source src="музыка-2.mp3" type="audio/mpeg">
 </audio>
 
-
 <!-- ПЕРВЫЙ ЭКРАН -->
-
 <section class="hero" id="home">
-
     <div class="hero-content">
-
         <div class="subtitle reveal">WEDDING DAY</div>
-
-        <h1 class="names reveal">
-            ИЛЬЯ &amp; АНАСТАСИЯ 
-        </h1>
-
+        <h1 class="names reveal">ИЛЬЯ &amp; АНАСТАСИЯ</h1>
     </div>
-
     <a href="#invitation" class="scroll">
-
         <div class="scroll-line"></div>
         <div class="scroll-arrow"></div>
-
-        <span class="scroll-text">
-            ЛИСТАЙТЕ НИЖЕ
-        </span>
-
+        <span class="scroll-text">ЛИСТАЙТЕ НИЖЕ</span>
     </a>
-
 </section>
 
-
-<!-- ВТОРОЙ ЭКРАН: ПРИГЛАШЕНИЕ -->
-
+<!-- ПРИГЛАШЕНИЕ -->
 <section class="invitation" id="invitation">
-
     <div class="invitation-text reveal">
-
         <p class="invitation-intro">
             С радостью и волнением<br>
             приглашаем вас разделить с нами<br>
             самый счастливый день нашей жизни
         </p>
-
-        <h2 class="wedding-date">
-            25 ИЮНЯ 2027
-        </h2>
-
-        <p class="invitation-caption">
-            День, когда мы станем семьёй
-        </p>
-
+        <h2 class="wedding-date">25 ИЮНЯ 2027</h2>
+        <p class="invitation-caption">День, когда мы станем семьёй</p>
     </div>
-
-    <!-- LOCATION -->
 
     <div class="location reveal">
-
-        <h2 class="location-title">
-            ЛОКАЦИЯ
-        </h2>
-
-        <p class="location-name">
-            «Зал у Озера»
-        </p>
-
-        <p class="location-address">
-            Оранжерейная улица, 20
-        </p>
-
-        <a
-            href="https://www.google.com/maps/search/?api=1&query=Оранжерейная+улица,+20"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="route-button"
-        >
+        <h2 class="location-title">ЛОКАЦИЯ</h2>
+        <p class="location-name">«Зал у Озера»</p>
+        <p class="location-address">Оранжерейная улица, 20</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Оранжерейная+улица,+20"
+           target="_blank" rel="noopener noreferrer" class="route-button">
             ПОСТРОИТЬ МАРШРУТ
         </a>
-
     </div>
-
 </section>
 
-
-<!-- ПРОГРАММА ДНЯ -->
-
+<!-- ПРОГРАММА -->
 <section class="program-section" id="program">
-
     <div class="program-container">
-
-        <h2 class="program-title reveal">
-            ПРОГРАММА ДНЯ
-        </h2>
+        <h2 class="program-title reveal">ПРОГРАММА ДНЯ</h2>
 
         <div class="program-item reveal">
             <div class="program-line"></div>
             <div class="program-info">
                 <h3 class="program-time">15:00 Сбор гостей</h3>
-                <p class="program-description">
-                    Приветственные напитки<br>
-                    и первые фотографии
-                </p>
+                <p class="program-description">Приветственные напитки<br>и первые фотографии</p>
             </div>
         </div>
 
@@ -1443,10 +917,7 @@ button, a {
             <div class="program-line"></div>
             <div class="program-info">
                 <h3 class="program-time">16:00 Выездная регистрация</h3>
-                <p class="program-description">
-                    Церемония бракосочетания<br>
-                    под открытым небом
-                </p>
+                <p class="program-description">Церемония бракосочетания<br>под открытым небом</p>
             </div>
         </div>
 
@@ -1454,10 +925,7 @@ button, a {
             <div class="program-line"></div>
             <div class="program-info">
                 <h3 class="program-time">17:00 Праздничный ужин</h3>
-                <p class="program-description">
-                    Банкет, поздравления<br>
-                    и танцы
-                </p>
+                <p class="program-description">Банкет, поздравления<br>и танцы</p>
             </div>
         </div>
 
@@ -1465,149 +933,78 @@ button, a {
             <div class="program-line"></div>
             <div class="program-info">
                 <h3 class="program-time">22:30 Завершение вечера</h3>
-                <p class="program-description">
-                    Финальный танец<br>
-                    и тёплые объятия
-                </p>
+                <p class="program-description">Финальный танец<br>и тёплые объятия</p>
             </div>
         </div>
-
     </div>
-
 </section>
 
-
 <!-- ДРЕСС-КОД -->
-
 <section class="dresscode-section" id="dresscode">
-
     <div class="dresscode-container reveal">
-
-        <h2 class="dresscode-title">
-            ДРЕСС-КОД
-        </h2>
-
+        <h2 class="dresscode-title">ДРЕСС-КОД</h2>
         <div class="dresscode-decoration"></div>
-
         <p class="dresscode-text">
             Дорогие гости, мы будем рады,
             если вы поддержите коктейльный стиль нашего праздника
             и выберете для своего образа оттенки из нашей палитры:
             голубой, синий, пыльно-розовый и бордовый.
         </p>
-
         <div class="dresscode-palette">
-
-            <div class="palette-item">
-                <div class="palette-circle palette-1"></div>
-            </div>
-
-            <div class="palette-item">
-                <div class="palette-circle palette-2"></div>
-            </div>
-
-            <div class="palette-item">
-                <div class="palette-circle palette-3"></div>
-            </div>
-
-            <div class="palette-item">
-                <div class="palette-circle palette-4"></div>
-            </div>
-
+            <div class="palette-item"><div class="palette-circle palette-1"></div></div>
+            <div class="palette-item"><div class="palette-circle palette-2"></div></div>
+            <div class="palette-item"><div class="palette-circle palette-3"></div></div>
+            <div class="palette-item"><div class="palette-circle palette-4"></div></div>
         </div>
-
-        <div class="dresscode-note">
-            СПАСИБО, ЧТО ВЫ С НАМИ
-        </div>
-
+        <div class="dresscode-note">СПАСИБО, ЧТО ВЫ С НАМИ</div>
     </div>
-
 </section>
 
-
 <!-- ТАЙМЕР -->
-
 <section class="countdown-section">
-
     <div class="reveal">
-
-        <h2 class="countdown-title">
-            До нашей свадьбы осталось
-        </h2>
-
+        <h2 class="countdown-title">До нашей свадьбы осталось</h2>
         <div class="countdown" id="countdown">
-
             <div class="countdown-item">
                 <span class="countdown-number" id="days">000</span>
                 <span class="countdown-label">Дней</span>
             </div>
-
             <div class="countdown-divider"></div>
-
             <div class="countdown-item">
                 <span class="countdown-number" id="hours">00</span>
                 <span class="countdown-label">Часов</span>
             </div>
-
             <div class="countdown-divider"></div>
-
             <div class="countdown-item">
                 <span class="countdown-number" id="minutes">00</span>
                 <span class="countdown-label">Минут</span>
             </div>
-
             <div class="countdown-divider"></div>
-
             <div class="countdown-item">
                 <span class="countdown-number" id="seconds">00</span>
                 <span class="countdown-label">Секунд</span>
             </div>
-
         </div>
-
     </div>
-
 </section>
 
-
-<!-- СЛАЙДЕР С ФОТО (БЕЗ ОТСТУПОВ) -->
-
+<!-- СЛАЙДЕР -->
 <section class="gallery-section" id="gallery">
-
     <div class="gallery-container reveal">
-
         <div class="gallery-viewport">
-
             <div class="gallery-track" id="galleryTrack">
-
-                <div class="gallery-slide">
-                    <img src="DSC01594 - Nastya Milka.jpeg" alt="Свадебное фото" loading="lazy">
-                </div>
-
-                <div class="gallery-slide">
-                    <img src="DSC01723 - Nastya Milka.jpeg" alt="Свадебное фото" loading="lazy">
-                </div>
-
-                <div class="gallery-slide">
-                    <img src="DSC01464 - Nastya Milka.jpeg" alt="Свадебное фото" loading="lazy">
-                </div>
-
+                <div class="gallery-slide"><img src="DSC01594 - Nastya Milka.jpeg" alt="Фото" loading="lazy"></div>
+                <div class="gallery-slide"><img src="DSC01723 - Nastya Milka.jpeg" alt="Фото" loading="lazy"></div>
+                <div class="gallery-slide"><img src="DSC01464 - Nastya Milka.jpeg" alt="Фото" loading="lazy"></div>
             </div>
-
-            <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Предыдущее фото"></button>
-            <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Следующее фото"></button>
-
+            <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Предыдущее"></button>
+            <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Следующее"></button>
             <div class="gallery-dots" id="galleryDots"></div>
-
         </div>
-
     </div>
-
 </section>
-
 
 <!-- ПОЖЕЛАНИЯ -->
-
 <section class="gifts-section" id="gifts">
     <div class="reveal">
         <h2 class="gifts-title">Пожелания</h2>
@@ -1621,28 +1018,30 @@ button, a {
     </div>
 </section>
 
-
 <!-- АНКЕТА ГОСТЯ -->
 <section class="guest-section" id="guest">
     <div class="guest-container">
-
         <h2 class="guest-title reveal">Анкета гостя</h2>
-
         <p class="guest-intro reveal">
             Дорогие гости, пожалуйста, подтвердите своё присутствие
             до 15.04.2027, ответив на несколько вопросов.
             Это поможет нам подготовить для вас незабываемый праздник.
         </p>
 
-        <!-- Добавлены атрибуты action и method, класс pageclip-form -->
-        <form class="guest-form pageclip-form" id="guestForm" action="https://send.pageclip.co/mTRDbCo3EfLccdcif5VsNofu4mUIvVyI/Answers" method="post">
+        <!-- Шаг 3: Форма Pageclip с вашим action URL -->
+        <form
+            class="guest-form pageclip-form"
+            id="guestForm"
+            action="https://send.pageclip.co/mTRDbCo3EfLccdcif5VsNofu4mUIvVyI/Answers"
+            method="post"
+        >
 
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Ваше имя и фамилия</legend>
                 <input
                     class="guest-input"
                     type="text"
-                    name="guestName"
+                    name="Имя и фамилия"
                     placeholder="Введите ваше имя"
                     autocomplete="name"
                     required
@@ -1650,88 +1049,77 @@ button, a {
             </fieldset>
 
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">
-                    Сможете ли вы присутствовать?
-                </legend>
+                <legend class="guest-question-title">Сможете ли вы присутствовать?</legend>
                 <div class="guest-options">
                     <label class="guest-option">
-                        <input type="radio" name="attendance"
-                               value="С удовольствием приду" required>
+                        <input type="radio" name="Присутствие" value="С удовольствием приду" required>
                         С удовольствием приду
                     </label>
                     <label class="guest-option">
-                        <input type="radio" name="attendance"
-                               value="К сожалению, не смогу">
+                        <input type="radio" name="Присутствие" value="К сожалению, не смогу">
                         К сожалению, не смогу
                     </label>
                 </div>
             </fieldset>
 
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">
-                    Какие напитки вы предпочитаете?
-                </legend>
+                <legend class="guest-question-title">Какие напитки вы предпочитаете?</legend>
                 <div class="guest-options">
+                    <!-- ВАЖНО: у каждого чекбокса УНИКАЛЬНОЕ имя -->
                     <label class="guest-option">
-                        <input type="checkbox" name="drinks" value="Шампанское">
+                        <input type="checkbox" name="Напиток: Шампанское" value="Да">
                         Шампанское
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="drinks" value="Белое вино">
+                        <input type="checkbox" name="Напиток: Белое вино" value="Да">
                         Белое вино
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="drinks" value="Красное вино">
+                        <input type="checkbox" name="Напиток: Красное вино" value="Да">
                         Красное вино
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="drinks" value="Водка">
+                        <input type="checkbox" name="Напиток: Водка" value="Да">
                         Водка
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="drinks" value="Виски">
+                        <input type="checkbox" name="Напиток: Виски" value="Да">
                         Виски
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="drinks" value="Безалкогольные">
+                        <input type="checkbox" name="Напиток: Безалкогольные" value="Да">
                         Безалкогольные
                     </label>
                 </div>
             </fieldset>
 
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">
-                    Аллергии и особенности питания
-                </legend>
+                <legend class="guest-question-title">Аллергии и особенности питания</legend>
                 <input
                     class="guest-input"
                     type="text"
-                    name="allergy"
+                    name="Аллергии и особенности питания"
                     placeholder="Аллергии и особенности питания (необязательно)"
                 >
             </fieldset>
 
             <fieldset class="guest-question reveal">
-                <legend class="guest-question-title">
-                    Есть ли у вас пожелания?
-                </legend>
+                <legend class="guest-question-title">Есть ли у вас пожелания?</legend>
                 <input
                     class="guest-input"
                     type="text"
-                    name="wishes"
+                    name="Пожелания"
                     placeholder="Ваши пожелания (необязательно)"
                 >
             </fieldset>
 
-            <!-- Кнопка обернута в <span> для Pageclip и добавлен класс -->
             <button class="guest-submit reveal pageclip-form__submit" type="submit">
                 <span>ОТПРАВИТЬ ОТВЕТ</span>
             </button>
         </form>
 
-        <!-- Блок успешной отправки -->
         <div class="guest-success" id="guestSuccess" role="status">
-            Спасибо за ваш ответ!
+            Спасибо за ваш ответ! Мы вас ждём!
         </div>
     </div>
 </section>
@@ -1740,9 +1128,10 @@ button, a {
 <section class="contacts-section" id="contacts">
     <div class="contacts-container reveal">
         <h2 class="contacts-title">Контакты</h2>
-        <p class="contacts-text">Если у вас возникнут вопросы по мероприятию,
-            пожалуйста, свяжитесь с нами. Мы с радостью вам поможем.</p>
-
+        <p class="contacts-text">
+            Если у вас возникнут вопросы по мероприятию,
+            пожалуйста, свяжитесь с нами. Мы с радостью вам поможем.
+        </p>
         <div class="contacts-grid">
             <div class="contact-person">
                 <p class="contact-role">НЕВЕСТА</p>
@@ -1767,84 +1156,59 @@ button, a {
     </div>
 </section>
 
-
-<!-- Подключение скрипта Pageclip перед закрывающим тегом body -->
+<!-- Шаг 1: Скрипт Pageclip ПЕРЕД закрывающим </body> -->
 <script src="https://s.pageclip.co/v1/pageclip.js" charset="utf-8"></script>
 
 <script>
 
-/* =========================
-   МУЗЫКА (без кнопки)
-========================= */
-
+/* МУЗЫКА */
 const music = document.getElementById('backgroundMusic');
-
 music.volume = 0.4;
 
 function startMusic() {
     if (!music.paused) return;
     const promise = music.play();
     if (promise !== undefined) {
-        promise.catch(function () {
-            // Автозапуск может быть запрещён браузером до первого действия пользователя.
-        });
+        promise.catch(function () {});
     }
 }
 
 startMusic();
-
 ['click', 'touchstart', 'keydown'].forEach(function (eventName) {
     document.addEventListener(eventName, startMusic, { once: true, passive: true });
 });
-
 window.addEventListener('scroll', startMusic, { once: true, passive: true });
 
-
-/* =========================
-   ТАЙМЕР
-========================= */
-
+/* ТАЙМЕР */
 const weddingDate = new Date(2027, 5, 25, 0, 0, 0).getTime();
-
 const daysElement = document.getElementById('days');
 const hoursElement = document.getElementById('hours');
 const minutesElement = document.getElementById('minutes');
 const secondsElement = document.getElementById('seconds');
-
 const countdownElement = document.getElementById('countdown');
 const countdownTitle = document.querySelector('.countdown-title');
 
 function updateCountdown() {
-
     const difference = weddingDate - Date.now();
-
     if (difference <= 0) {
         if (countdownElement) countdownElement.style.display = 'none';
         if (countdownTitle) countdownTitle.textContent = 'Сегодня наша свадьба!';
         return;
     }
-
     const days = Math.floor(difference / (1000 * 60 * 60 * 24));
     const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
     const minutes = Math.floor((difference / (1000 * 60)) % 60);
     const seconds = Math.floor((difference / 1000) % 60);
-
     daysElement.textContent = String(days).padStart(3, '0');
     hoursElement.textContent = String(hours).padStart(2, '0');
     minutesElement.textContent = String(minutes).padStart(2, '0');
     secondsElement.textContent = String(seconds).padStart(2, '0');
 }
-
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-
-/* =========================
-   ПОЯВЛЕНИЕ ПРИ ПРОКРУТКЕ
-========================= */
-
+/* ПОЯВЛЕНИЕ */
 const revealElements = document.querySelectorAll('.reveal');
-
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1852,26 +1216,16 @@ const observer = new IntersectionObserver((entries) => {
             observer.unobserve(entry.target);
         }
     });
-}, {
-    threshold: 0.12
-});
+}, { threshold: 0.12 });
+revealElements.forEach(element => observer.observe(element));
 
-revealElements.forEach(element => {
-    observer.observe(element);
-});
-
-
-/* =========================
-   СЛАЙДЕР С ФОТО
-========================= */
-
+/* СЛАЙДЕР */
 const galleryTrack = document.getElementById('galleryTrack');
 const galleryPrev = document.getElementById('galleryPrev');
 const galleryNext = document.getElementById('galleryNext');
 const galleryDots = document.getElementById('galleryDots');
 
 if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
-
     const totalSlides = galleryTrack.children.length;
     let currentSlide = 0;
 
@@ -1880,9 +1234,7 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
         dot.type = 'button';
         dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
         dot.setAttribute('aria-label', 'Фото ' + (i + 1));
-        dot.addEventListener('click', function () {
-            goToSlide(i);
-        });
+        dot.addEventListener('click', function () { goToSlide(i); });
         galleryDots.appendChild(dot);
     }
 
@@ -1894,20 +1246,13 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
         });
     }
 
-    galleryPrev.addEventListener('click', function () {
-        goToSlide(currentSlide - 1);
-    });
-
-    galleryNext.addEventListener('click', function () {
-        goToSlide(currentSlide + 1);
-    });
+    galleryPrev.addEventListener('click', function () { goToSlide(currentSlide - 1); });
+    galleryNext.addEventListener('click', function () { goToSlide(currentSlide + 1); });
 
     let touchStartX = null;
-
     galleryTrack.addEventListener('touchstart', function (event) {
         touchStartX = event.touches[0].clientX;
     }, { passive: true });
-
     galleryTrack.addEventListener('touchend', function (event) {
         if (touchStartX === null) return;
         const deltaX = event.changedTouches[0].clientX - touchStartX;
@@ -1918,35 +1263,29 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
     }, { passive: true });
 }
 
-
-/* =========================
-   АНКЕТА ГОСТЯ (Обновленный скрипт для Pageclip)
-========================= */
-
+/* АНКЕТА — обработка успешной отправки Pageclip */
 const guestForm = document.getElementById('guestForm');
 const guestSuccess = document.getElementById('guestSuccess');
 
 if (guestForm && guestSuccess) {
     let handled = false;
 
-    // Функция для показа сообщения об успехе
     function showSuccess() {
         if (handled) return;
         handled = true;
         guestForm.style.display = 'none';
         guestSuccess.style.display = 'block';
-        // Плавная прокрутка к сообщению
         guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // Слушаем событие успешной отправки от Pageclip
+    // Слушаем событие Pageclip
     guestForm.addEventListener('pageclip-form-submit', function(e) {
         if (e.detail && e.detail.success) {
             showSuccess();
         }
     });
 
-    // Fallback на случай, если Pageclip добавит класс успеха
+    // Fallback: если Pageclip добавит класс успеха
     const observer = new MutationObserver(() => {
         if (guestForm.classList.contains('pageclip-form--success') ||
             guestForm.classList.contains('pageclip-form__success')) {
