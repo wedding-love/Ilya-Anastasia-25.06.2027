@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
-<!-- Шаг 2: Таблица стилей Pageclip в HEAD -->
+<!-- Шаг 2: Таблица стилей Pageclip в HEAD (как в примере) -->
 <link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen">
 
 <style>
@@ -698,6 +698,11 @@ input:focus, textarea:focus, select:focus, button:focus {
 }
 .guest-success.is-visible { display: block; }
 
+/* Скрываем стандартные попапы Pageclip, чтобы показать наше сообщение */
+.pageclip-overlay, .pageclip-thankyou, div[data-pageclip-target="thankyou"] {
+    display: none !important;
+}
+
 /* КОНТАКТЫ */
 .contacts-section { width: 100%; background: #c3def9; color: #2a1f22; padding: 40px 22px 50px; text-align: center; }
 .contacts-container { width: 100%; max-width: 900px; margin: 0 auto; }
@@ -957,14 +962,13 @@ input:focus, textarea:focus, select:focus, button:focus {
             Это поможет нам подготовить для вас незабываемый праздник.
         </p>
 
-        <!-- Шаг 3: Форма Pageclip -->
+        <!-- Шаг 3: Форма подключается к НОВОЙ ссылке, как в примере, с классами pageclip-form -->
         <form
-            action="https://send.pageclip.co/mtvLcDTwcI0zEpu1LxzuJiO1c98EkEmM/Answers"
+            action="https://send.pageclip.co/mTRDbCo3EfLccdcjf5VsNofu4mUIvVyI/Answers"
             class="guest-form pageclip-form"
             method="post"
             id="guestForm"
         >
-
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Ваше имя и фамилия</legend>
                 <input
@@ -1042,11 +1046,13 @@ input:focus, textarea:focus, select:focus, button:focus {
                 >
             </fieldset>
 
+            <!-- Кнопка строго с классами из примера -->
             <button class="guest-submit pageclip-form__submit" type="submit">
                 <span>ОТПРАВИТЬ ОТВЕТ</span>
             </button>
         </form>
 
+        <!-- Ваше кастомное сообщение об успехе -->
         <div class="guest-success" id="guestSuccess" role="status">
             Спасибо за ваш ответ! Мы вас ждём!
         </div>
@@ -1206,27 +1212,26 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
     syncDrinks();
 })();
 
-/* АНКЕТА — успешная отправка Pageclip */
-(function initGuestForm() {
-    const guestForm = document.getElementById('guestForm');
-    const guestSuccess = document.getElementById('guestSuccess');
-    if (!guestForm || !guestSuccess) return;
-
-    // Слушаем официальное событие успешной отправки от Pageclip
-    window.addEventListener('pageclip-form-success', function(event) {
-        // Если событие пришло именно от нашей формы
-        if (event.detail.form === guestForm) {
-            guestForm.style.display = 'none';
-            guestForm.setAttribute('hidden', '');
-            guestSuccess.classList.add('is-visible');
-            guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            
-            // На всякий случай убираем фон, если Pageclip его добавил
-            document.body.style.overflow = '';
-            document.documentElement.style.overflow = '';
-        }
-    });
-})();
+/* АНКЕТА — показываем ваше сообщение после успешной отправки в Pageclip */
+document.addEventListener('pageclip-form-success', function(event) {
+    // Проверяем, что событие пришло именно от нашей формы
+    if (event.detail && event.detail.form && event.detail.form.id === 'guestForm') {
+        const guestForm = document.getElementById('guestForm');
+        const guestSuccess = document.getElementById('guestSuccess');
+        
+        // Скрываем форму
+        guestForm.style.display = 'none';
+        guestForm.setAttribute('hidden', '');
+        
+        // Показываем ваше сообщение
+        guestSuccess.classList.add('is-visible');
+        guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        // Убираем возможную блокировку скролла от Pageclip
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+    }
+});
 </script>
 
 </body>
