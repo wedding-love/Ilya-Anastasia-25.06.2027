@@ -29,6 +29,21 @@ body {
 
 button, a { -webkit-tap-highlight-color: transparent; }
 
+/* Глобально убираем любые визуальные прыжки при фокусе */
+input, textarea, select, button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    outline: none;
+    box-shadow: none;
+    border-radius: 0;
+    box-sizing: border-box;
+}
+input:focus, textarea:focus, select:focus, button:focus {
+    outline: none;
+    box-shadow: none;
+}
+
 /* ПЕРВЫЙ ЭКРАН */
 .hero {
     position: relative;
@@ -589,6 +604,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     cursor: pointer;
     position: relative;
     background: transparent;
+    flex-shrink: 0;
 }
 .guest-option input[type="checkbox"] { border-radius: 0; }
 .guest-option input:checked { border-color: #c3def9; }
@@ -622,11 +638,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
     font-family: 'Montserrat', sans-serif;
     font-size: 14px;
     font-weight: 300;
+    line-height: 20px;
     outline: none;
     background: transparent;
     color: #fff;
+    box-sizing: border-box;
+    transition: border-color .3s ease;
 }
-.guest-input:focus { border-bottom-color: #c3def9; }
+.guest-input:focus {
+    outline: none;
+    box-shadow: none;
+    border-bottom-color: #c3def9;
+    border-bottom-width: 1px;
+    padding: 13px 0;
+    font-size: 14px;
+    line-height: 20px;
+}
 .guest-input::placeholder { color: rgba(255,255,255,0.4); }
 
 .guest-submit {
@@ -936,7 +963,7 @@ div[data-pageclip-target="overlay"] {
             Это поможет нам подготовить для вас незабываемый праздник.
         </p>
 
-        <!-- ✅ Шаг 3: Форма Pageclip -->
+        <!-- ✅ Шаг 3: Форма Pageclip — с префиксами 1., 2., 3., 4., 5. для гарантии порядка колонок -->
         <form
             action="https://send.pageclip.co/mtvLcDTwcI0zEpu1LxzuJiO1c98EkEmM/Answers"
             class="guest-form pageclip-form"
@@ -950,54 +977,54 @@ div[data-pageclip-target="overlay"] {
                 <input
                     class="guest-input"
                     type="text"
-                    name="Имя и фамилия"
+                    name="1. Имя и фамилия"
                     placeholder="Введите ваше имя"
                     autocomplete="name"
                     required
                 >
             </fieldset>
 
-            <!-- 2. Присутствие (Да / Нет) -->
+            <!-- 2. Присутствие -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Сможете ли вы присутствовать?</legend>
                 <div class="guest-options">
                     <label class="guest-option">
-                        <input type="radio" name="Присутствие" value="Да, приду" required>
+                        <input type="radio" name="2. Присутствие" value="Да, приду" required>
                         Да, приду
                     </label>
                     <label class="guest-option">
-                        <input type="radio" name="Присутствие" value="К сожалению, не смогу">
+                        <input type="radio" name="2. Присутствие" value="К сожалению, не смогу">
                         К сожалению, не смогу
                     </label>
                 </div>
             </fieldset>
 
-            <!-- 3. Напитки — как JSON-объект (name="Напитки[Белое вино]") -->
+            <!-- 3. Напитки — как JSON-объект -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Какие напитки вы предпочитаете?</legend>
                 <div class="guest-options">
                     <label class="guest-option">
-                        <input type="checkbox" name="Напитки[Шампанское]" value="Да">
+                        <input type="checkbox" name="3. Напитки[Шампанское]" value="Да">
                         Шампанское
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="Напитки[Белое вино]" value="Да">
+                        <input type="checkbox" name="3. Напитки[Белое вино]" value="Да">
                         Белое вино
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="Напитки[Красное вино]" value="Да">
+                        <input type="checkbox" name="3. Напитки[Красное вино]" value="Да">
                         Красное вино
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="Напитки[Водка]" value="Да">
+                        <input type="checkbox" name="3. Напитки[Водка]" value="Да">
                         Водка
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="Напитки[Виски]" value="Да">
+                        <input type="checkbox" name="3. Напитки[Виски]" value="Да">
                         Виски
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="Напитки[Безалкогольные]" value="Да">
+                        <input type="checkbox" name="3. Напитки[Безалкогольные]" value="Да">
                         Безалкогольные
                     </label>
                 </div>
@@ -1009,7 +1036,7 @@ div[data-pageclip-target="overlay"] {
                 <input
                     class="guest-input"
                     type="text"
-                    name="Аллергии и особенности питания"
+                    name="4. Аллергии"
                     placeholder="Аллергии (необязательно)"
                 >
             </fieldset>
@@ -1020,7 +1047,7 @@ div[data-pageclip-target="overlay"] {
                 <input
                     class="guest-input"
                     type="text"
-                    name="Пожелания"
+                    name="5. Пожелания"
                     placeholder="Пожелания (необязательно)"
                 >
             </fieldset>
