@@ -29,9 +29,7 @@ body {
 
 button, a { -webkit-tap-highlight-color: transparent; }
 
-/* =========================
-   ПЕРВЫЙ ЭКРАН
-========================= */
+/* ПЕРВЫЙ ЭКРАН */
 .hero {
     position: relative;
     width: 100%;
@@ -41,7 +39,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     overflow: hidden;
     color: #fff;
 }
-
 .hero::before {
     content: "";
     position: absolute;
@@ -53,7 +50,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     transform: scale(1.06);
     animation: photoAppear 2s ease forwards;
 }
-
 .hero::after {
     content: "";
     position: absolute;
@@ -61,7 +57,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     background: linear-gradient(to bottom, rgba(0,0,0,.05), rgba(0,0,0,.08) 40%, rgba(0,0,0,.30) 65%, rgba(0,0,0,.68));
     z-index: 1;
 }
-
 .hero-content {
     position: absolute;
     z-index: 2;
@@ -72,7 +67,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     text-align: center;
     padding: 0 15px;
 }
-
 .subtitle {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(25px, 3.5vw, 42px);
@@ -80,7 +74,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     letter-spacing: 1px;
     margin-bottom: 5px;
 }
-
 .names {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(40px, 7.5vw, 92px);
@@ -89,7 +82,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     line-height: 1.05;
     white-space: nowrap;
 }
-
 .scroll {
     position: absolute;
     z-index: 3;
@@ -104,7 +96,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     opacity: 0;
     animation: fadeIn 1.2s ease forwards 2s;
 }
-
 .scroll-line {
     position: relative;
     width: 1px;
@@ -113,7 +104,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin-bottom: 28px;
     overflow: hidden;
 }
-
 .scroll-line::after {
     content: "";
     position: absolute;
@@ -124,7 +114,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     background: #fff;
     animation: lineMove 2s ease-in-out infinite;
 }
-
 .scroll-arrow {
     position: absolute;
     top: 48px;
@@ -135,12 +124,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
     transform: rotate(45deg);
     animation: arrowMove 1.8s ease-in-out infinite;
 }
-
 .scroll-text { font-size: 14px; font-weight: 300; white-space: nowrap; }
 
-/* =========================
-   ПРИГЛАШЕНИЕ
-========================= */
+/* ПРИГЛАШЕНИЕ */
 .invitation {
     width: 100%;
     min-height: 100vh;
@@ -152,7 +138,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     padding: 40px 0 0;
     overflow: hidden;
 }
-
 .invitation-text {
     width: 100%;
     max-width: 700px;
@@ -160,9 +145,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     text-align: center;
     color: #2a1f22;
 }
-
 .invitation-intro { font-size: clamp(17px, 2.1vw, 28px); font-weight: 300; line-height: 1.9; }
-
 .wedding-date {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(44px, 7vw, 76px);
@@ -172,13 +155,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
     white-space: nowrap;
     color: #50050c;
 }
-
 .invitation-caption { font-size: clamp(17px, 2.1vw, 28px); font-weight: 300; line-height: 1.6; }
 
 /* LOCATION */
 .location {
     width: 100%;
-    min-height: 0;
     margin: 40px 0 0;
     padding: clamp(30px, 4vw, 50px) 30px;
     background: #50050c;
@@ -189,7 +170,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     justify-content: center;
     text-align: center;
 }
-
 .location-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(48px, 7vw, 78px);
@@ -198,16 +178,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
     text-transform: uppercase;
     margin-bottom: 20px;
 }
-
 .location-name, .location-address {
     max-width: 700px;
     font-size: clamp(17px, 2.2vw, 29px);
     font-weight: 300;
     line-height: 1.7;
 }
-
 .location-address { margin-top: 3px; }
-
 .route-button {
     display: inline-flex;
     align-items: center;
@@ -224,13 +201,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
     text-decoration: none;
     transition: background .3s ease, color .3s ease;
 }
-
 .route-button:hover { background: #9ae7fe; color: #00407c; }
 
 /* ПРОГРАММА */
 .program-section { width: 100%; background: #c3def9; padding: 40px 4% 70px; color: #2a1f22; }
 .program-container { width: 100%; max-width: 1250px; margin: 0 auto; }
-
 .program-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(48px, 7vw, 78px);
@@ -242,7 +217,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin: 0 0 40px;
     color: #50050c;
 }
-
 .program-item {
     display: grid;
     grid-template-columns: 23% 1fr;
@@ -250,10 +224,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
     align-items: start;
     margin-bottom: 55px;
 }
-
 .program-line { width: 100%; height: 1px; background: #50050c; margin-top: 28px; }
 .program-info { min-width: 0; }
-
 .program-time {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(42px, 6vw, 70px);
@@ -262,7 +234,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin-bottom: 5px;
     color: #50050c;
 }
-
 .program-description { font-size: clamp(16px, 2vw, 26px); font-weight: 300; line-height: 1.8; color: #333; }
 
 /* ДРЕСС-КОД */
@@ -278,7 +249,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     justify-content: center;
     align-items: center;
 }
-
 .dresscode-section::before {
     content: "";
     position: absolute;
@@ -286,9 +256,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     border: 1px solid rgba(195,222,249,.3);
     pointer-events: none;
 }
-
 .dresscode-container { position: relative; z-index: 1; width: 100%; max-width: 1000px; margin: 0 auto; text-align: center; }
-
 .dresscode-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(65px, 10vw, 115px);
@@ -298,13 +266,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
     text-transform: uppercase;
     margin-bottom: 30px;
 }
-
 .dresscode-decoration { width: 75px; height: 1px; background: #c3def9; margin: 0 auto 35px; }
 .dresscode-text { max-width: 670px; margin: 0 auto; font-size: clamp(16px, 2vw, 23px); font-weight: 300; line-height: 1.9; color: rgba(255,255,255,.92); }
-
 .dresscode-palette { display: flex; justify-content: center; align-items: center; gap: clamp(18px, 4vw, 42px); margin: 40px auto 25px; }
 .palette-item { display: flex; flex-direction: column; align-items: center; }
-
 .palette-circle {
     width: clamp(48px, 7vw, 76px);
     height: clamp(48px, 7vw, 76px);
@@ -312,13 +277,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
     border: 1px solid rgba(195,222,249,.4);
     transition: transform .4s ease;
 }
-
 .palette-item:hover .palette-circle { transform: translateY(-6px); }
 .palette-1 { background: #9ae7fe; }
 .palette-2 { background: #00407c; }
 .palette-3 { background: #fed1fe; }
 .palette-4 { background: #7b022c; }
-
 .dresscode-note {
     margin-top: 30px;
     font-size: 12px;
@@ -340,7 +303,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     justify-content: center;
     text-align: center;
 }
-
 .countdown-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(35px, 5vw, 55px);
@@ -349,10 +311,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin-bottom: 25px;
     color: #50050c;
 }
-
 .countdown { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 720px; }
 .countdown-item { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
-
 .countdown-number {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(48px, 8vw, 86px);
@@ -361,7 +321,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     font-variant-numeric: tabular-nums;
     color: #50050c;
 }
-
 .countdown-label {
     font-size: clamp(10px, 1.4vw, 13px);
     font-weight: 300;
@@ -370,13 +329,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin-top: 12px;
     color: #2f4f7f;
 }
-
 .countdown-divider { width: 1px; height: 55px; background: rgba(80, 5, 12, 0.3); flex-shrink: 0; margin: 0 12px; }
 
 /* СЛАЙДЕР */
 .gallery-section { width: 100%; background: #50050c; padding: 0; }
 .gallery-container { width: 100%; margin: 0 auto; }
-
 .gallery-viewport {
     position: relative;
     width: 100%;
@@ -386,7 +343,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     overflow: hidden;
     background: #50050c;
 }
-
 .gallery-track {
     display: flex;
     width: 100%;
@@ -394,10 +350,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
     transition: transform .7s cubic-bezier(.22,.61,.36,1);
     will-change: transform;
 }
-
 .gallery-slide { flex: 0 0 100%; width: 100%; height: 100%; }
 .gallery-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
 .gallery-arrow {
     position: absolute;
     top: 50%;
@@ -409,7 +363,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     cursor: pointer;
     z-index: 3;
 }
-
 .gallery-arrow::before {
     content: "";
     position: absolute;
@@ -421,12 +374,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
     border-right: 1px solid #fff;
     filter: drop-shadow(0 0 4px rgba(0,0,0,.45));
 }
-
 .gallery-prev { left: 4px; }
 .gallery-next { right: 4px; }
 .gallery-prev::before { transform: translate(-30%, -50%) rotate(-135deg); }
 .gallery-next::before { transform: translate(-70%, -50%) rotate(45deg); }
-
 .gallery-dots {
     position: absolute;
     bottom: 14px;
@@ -436,7 +387,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     gap: 8px;
     z-index: 3;
 }
-
 .gallery-dot {
     width: 6px;
     height: 6px;
@@ -447,12 +397,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
     cursor: pointer;
     transition: background .3s ease;
 }
-
 .gallery-dot.active { background: #c3def9; }
 
 /* ПОЖЕЛАНИЯ */
 .gifts-section { width: 100%; background: #c3def9; color: #2a1f22; padding: 40px 20px; }
-
 .gifts-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(55px, 8vw, 82px);
@@ -462,7 +410,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin-bottom: 20px;
     color: #50050c;
 }
-
 .gifts-text {
     text-align: center;
     font-family: 'Montserrat', sans-serif;
@@ -473,13 +420,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
     max-width: 720px;
     margin: 0 auto 18px;
 }
-
 .gifts-text:last-child { margin-bottom: 0; }
 
 /* АНИМАЦИИ */
 .reveal { opacity: 0; transform: translateY(35px); transition: opacity 1s ease, transform 1s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
-
 .subtitle.reveal { transition-delay: .2s; }
 .names.reveal { transition-delay: .4s; }
 .program-item:nth-child(2) { transition-delay: .1s; }
@@ -490,25 +435,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .guest-title.reveal { transition-delay: 0s; }
 .guest-intro.reveal { transition-delay: .08s; }
 
-#guestForm .guest-question:nth-of-type(1).reveal { transition-delay: .16s; }
-#guestForm .guest-question:nth-of-type(2).reveal { transition-delay: .24s; }
-#guestForm .guest-question:nth-of-type(3).reveal { transition-delay: .32s; }
-#guestForm .guest-question:nth-of-type(4).reveal { transition-delay: .40s; }
-#guestForm .guest-question:nth-of-type(5).reveal { transition-delay: .48s; }
-#guestForm .guest-submit.reveal { transition-delay: .56s; }
-
 @keyframes fadeIn { to { opacity: 1; } }
-
 @keyframes photoAppear {
     from { opacity: 0; transform: scale(1.08); }
     to   { opacity: 1; transform: scale(1.06); }
 }
-
 @keyframes lineMove {
     0%   { top: -100%; }
     100% { top: 100%; }
 }
-
 @keyframes arrowMove {
     0%, 100% { transform: translateY(0) rotate(45deg); }
     50%      { transform: translateY(6px) rotate(45deg); }
@@ -533,7 +468,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .invitation-intro, .invitation-caption { font-size: clamp(16px, 4.2vw, 21px); }
     .invitation-intro { line-height: 1.85; }
     .wedding-date { font-size: clamp(37px, 9vw, 53px); margin: 17px 0; }
-    .location { width: 100%; margin: 40px 0 0; padding: 40px 20px; min-height: 0; }
+    .location { margin: 40px 0 0; padding: 40px 20px; }
     .location-title { font-size: 48px; margin-bottom: 22px; }
     .location-name, .location-address { font-size: 16px; line-height: 1.65; }
     .route-button { min-height: 60px; font-size: 13px; padding: 15px 20px; margin-top: 25px; }
@@ -601,7 +536,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* АНКЕТА */
 .guest-section { width: 100%; background: #50050c; color: #fff; padding: 50px 20px 50px; }
 .guest-container { width: 100%; max-width: 720px; margin: 0 auto; }
-
 .guest-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(55px, 8vw, 82px);
@@ -611,7 +545,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin-bottom: 20px;
     color: #fff;
 }
-
 .guest-intro {
     text-align: center;
     font-size: clamp(16px, 2vw, 26px);
@@ -620,10 +553,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
     color: rgba(255,255,255,0.85);
     margin-bottom: 55px;
 }
-
 .guest-form { display: flex; flex-direction: column; gap: 42px; }
 .guest-question { border: none; padding: 0; margin: 0; min-width: 0; }
-
 .guest-question-title {
     display: block;
     width: 100%;
@@ -634,9 +565,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     color: #fff;
     white-space: nowrap;
 }
-
 .guest-options { display: flex; flex-direction: column; gap: 17px; }
-
 .guest-option {
     display: flex;
     align-items: center;
@@ -647,7 +576,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     line-height: 1.6;
     color: #fff;
 }
-
 .guest-option input {
     appearance: none;
     -webkit-appearance: none;
@@ -661,10 +589,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
     position: relative;
     background: transparent;
 }
-
 .guest-option input[type="checkbox"] { border-radius: 0; }
 .guest-option input:checked { border-color: #c3def9; }
-
 .guest-option input:checked::after {
     content: "";
     position: absolute;
@@ -675,7 +601,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     top: 4px;
     left: 4px;
 }
-
 .guest-option input[type="checkbox"]:checked::after {
     width: 9px;
     height: 5px;
@@ -687,7 +612,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     top: 4px;
     left: 4px;
 }
-
 .guest-input {
     display: block;
     width: 100%;
@@ -701,10 +625,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
     background: transparent;
     color: #fff;
 }
-
 .guest-input:focus { border-bottom-color: #c3def9; }
 .guest-input::placeholder { color: rgba(255,255,255,0.4); }
-
+.guest-input--short { max-width: 80%; margin-left: auto; margin-right: auto; }
 .guest-submit {
     width: 100%;
     min-height: 65px;
@@ -720,9 +643,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
     cursor: pointer;
     transition: background .3s ease;
 }
-
 .guest-submit:hover { background: #9ae7fe; }
-
+.guest-submit:disabled { opacity: 0.6; cursor: default; }
 .guest-success {
     display: none;
     text-align: center;
@@ -732,18 +654,30 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin-top: 30px;
     color: #c3def9;
 }
+.guest-success.is-visible { display: block; }
 
-/* КОНТАКТЫ */
-.contacts-section {
-    width: 100%;
-    background: #c3def9;
-    color: #2a1f22;
-    padding: 40px 22px 50px;
-    text-align: center;
+/* СКРЫТИЕ АРТЕФАКТОВ PAGECLIP */
+.pageclip-overlay,
+.pageclip-thankyou,
+.pageclip-form--success,
+.pageclip-form__success,
+div[data-pageclip-target="thankyou"],
+div[data-pageclip-target="overlay"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    position: static !important;
 }
 
+/* КОНТАКТЫ */
+.contacts-section { width: 100%; background: #c3def9; color: #2a1f22; padding: 40px 22px 50px; text-align: center; }
 .contacts-container { width: 100%; max-width: 900px; margin: 0 auto; }
-
 .contacts-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(52px, 7vw, 76px);
@@ -752,7 +686,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin-bottom: 18px;
     color: #50050c;
 }
-
 .contacts-text {
     max-width: 720px;
     margin: 0 auto 40px;
@@ -763,7 +696,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     line-height: 1.8;
     color: #333;
 }
-
 .contacts-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -771,7 +703,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     max-width: 100%;
     margin: 0 auto;
 }
-
 .contact-person {
     display: flex;
     flex-direction: column;
@@ -779,7 +710,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     padding: clamp(12px, 2vw, 25px) 2px;
     border-top: 1px solid rgba(80, 5, 12, 0.2);
 }
-
 .contact-role {
     font-size: clamp(7px, 1.1vw, 11px);
     letter-spacing: clamp(0.5px, 0.3vw, 2px);
@@ -787,7 +717,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin-bottom: clamp(6px, 1vw, 12px);
     white-space: nowrap;
 }
-
 .contact-name {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(16px, 3.5vw, 38px);
@@ -796,7 +725,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     color: #50050c;
     white-space: nowrap;
 }
-
 .contact-phone {
     display: inline-block;
     color: #50050c;
@@ -807,9 +735,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     padding-bottom: 2px;
     white-space: nowrap;
 }
-
 .contact-phone:hover { color: #3a0308; border-color: #3a0308; }
-
 .contact-telegram {
     display: inline-block;
     margin-top: clamp(4px, 0.8vw, 10px);
@@ -821,9 +747,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     padding-bottom: 2px;
     white-space: nowrap;
 }
-
 .contact-telegram:hover { color: #50050c; border-color: #50050c; }
-
 .contacts-bottom {
     margin-top: 45px;
     font-family: 'Cormorant Garamond', serif;
@@ -838,21 +762,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
     .contacts-grid { gap: 5px; }
     .contacts-bottom { font-size: 23px; margin-top: 35px; }
 }
-
 @media (max-width: 360px) {
     .contacts-section { padding: 30px 8px 40px; }
     .contacts-grid { gap: 3px; }
     .contact-person { padding: 10px 1px; }
     .contacts-bottom { font-size: 20px; margin-top: 30px; }
     .contacts-text { font-size: 14px; line-height: 1.8; }
-}
-
-/* Скрываем артефакты Pageclip на всякий случай */
-.pageclip-overlay,
-.pageclip-thankyou,
-div[data-pageclip-target="thankyou"],
-div[data-pageclip-target="overlay"] {
-    display: none !important;
 }
 
 </style>
@@ -864,7 +779,6 @@ div[data-pageclip-target="overlay"] {
     <source src="музыка-2.mp3" type="audio/mpeg">
 </audio>
 
-<!-- ПЕРВЫЙ ЭКРАН -->
 <section class="hero" id="home">
     <div class="hero-content">
         <div class="subtitle reveal">WEDDING DAY</div>
@@ -877,7 +791,6 @@ div[data-pageclip-target="overlay"] {
     </a>
 </section>
 
-<!-- ПРИГЛАШЕНИЕ -->
 <section class="invitation" id="invitation">
     <div class="invitation-text reveal">
         <p class="invitation-intro">
@@ -900,7 +813,6 @@ div[data-pageclip-target="overlay"] {
     </div>
 </section>
 
-<!-- ПРОГРАММА -->
 <section class="program-section" id="program">
     <div class="program-container">
         <h2 class="program-title reveal">ПРОГРАММА ДНЯ</h2>
@@ -939,7 +851,6 @@ div[data-pageclip-target="overlay"] {
     </div>
 </section>
 
-<!-- ДРЕСС-КОД -->
 <section class="dresscode-section" id="dresscode">
     <div class="dresscode-container reveal">
         <h2 class="dresscode-title">ДРЕСС-КОД</h2>
@@ -960,7 +871,6 @@ div[data-pageclip-target="overlay"] {
     </div>
 </section>
 
-<!-- ТАЙМЕР -->
 <section class="countdown-section">
     <div class="reveal">
         <h2 class="countdown-title">До нашей свадьбы осталось</h2>
@@ -988,7 +898,6 @@ div[data-pageclip-target="overlay"] {
     </div>
 </section>
 
-<!-- СЛАЙДЕР -->
 <section class="gallery-section" id="gallery">
     <div class="gallery-container reveal">
         <div class="gallery-viewport">
@@ -1004,7 +913,6 @@ div[data-pageclip-target="overlay"] {
     </div>
 </section>
 
-<!-- ПОЖЕЛАНИЯ -->
 <section class="gifts-section" id="gifts">
     <div class="reveal">
         <h2 class="gifts-title">Пожелания</h2>
@@ -1018,7 +926,6 @@ div[data-pageclip-target="overlay"] {
     </div>
 </section>
 
-<!-- АНКЕТА ГОСТЯ -->
 <section class="guest-section" id="guest">
     <div class="guest-container">
         <h2 class="guest-title reveal">Анкета гостя</h2>
@@ -1028,12 +935,12 @@ div[data-pageclip-target="overlay"] {
             Это поможет нам подготовить для вас незабываемый праздник.
         </p>
 
-        <!-- Шаг 3: Форма Pageclip с вашим action URL -->
+        <!-- ✅ ВАШ URL: mTRDbCo3EfLccdcif5VsNofu4mUIvVyI -->
         <form
-            class="guest-form pageclip-form"
-            id="guestForm"
             action="https://send.pageclip.co/mTRDbCo3EfLccdcif5VsNofu4mUIvVyI/Answers"
             method="post"
+            id="guestForm"
+            class="guest-form"
         >
 
             <fieldset class="guest-question reveal">
@@ -1065,7 +972,6 @@ div[data-pageclip-target="overlay"] {
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Какие напитки вы предпочитаете?</legend>
                 <div class="guest-options">
-                    <!-- ВАЖНО: у каждого чекбокса УНИКАЛЬНОЕ имя -->
                     <label class="guest-option">
                         <input type="checkbox" name="Напиток: Шампанское" value="Да">
                         Шампанское
@@ -1096,24 +1002,24 @@ div[data-pageclip-target="overlay"] {
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Аллергии и особенности питания</legend>
                 <input
-                    class="guest-input"
+                    class="guest-input guest-input--short"
                     type="text"
                     name="Аллергии и особенности питания"
-                    placeholder="Аллергии и особенности питания (необязательно)"
+                    placeholder="Аллергии (необязательно)"
                 >
             </fieldset>
 
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Есть ли у вас пожелания?</legend>
                 <input
-                    class="guest-input"
+                    class="guest-input guest-input--short"
                     type="text"
                     name="Пожелания"
-                    placeholder="Ваши пожелания (необязательно)"
+                    placeholder="Пожелания (необязательно)"
                 >
             </fieldset>
 
-            <button class="guest-submit reveal pageclip-form__submit" type="submit">
+            <button class="guest-submit" type="submit">
                 <span>ОТПРАВИТЬ ОТВЕТ</span>
             </button>
         </form>
@@ -1124,7 +1030,6 @@ div[data-pageclip-target="overlay"] {
     </div>
 </section>
 
-<!-- КОНТАКТЫ -->
 <section class="contacts-section" id="contacts">
     <div class="contacts-container reveal">
         <h2 class="contacts-title">Контакты</h2>
@@ -1156,7 +1061,7 @@ div[data-pageclip-target="overlay"] {
     </div>
 </section>
 
-<!-- Шаг 1: Скрипт Pageclip ПЕРЕД закрывающим </body> -->
+<!-- ✅ Шаг 1: Скрипт Pageclip перед </body> -->
 <script src="https://s.pageclip.co/v1/pageclip.js" charset="utf-8"></script>
 
 <script>
@@ -1164,15 +1069,11 @@ div[data-pageclip-target="overlay"] {
 /* МУЗЫКА */
 const music = document.getElementById('backgroundMusic');
 music.volume = 0.4;
-
 function startMusic() {
     if (!music.paused) return;
     const promise = music.play();
-    if (promise !== undefined) {
-        promise.catch(function () {});
-    }
+    if (promise !== undefined) promise.catch(function () {});
 }
-
 startMusic();
 ['click', 'touchstart', 'keydown'].forEach(function (eventName) {
     document.addEventListener(eventName, startMusic, { once: true, passive: true });
@@ -1263,38 +1164,66 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
     }, { passive: true });
 }
 
-/* АНКЕТА — обработка успешной отправки Pageclip */
-const guestForm = document.getElementById('guestForm');
-const guestSuccess = document.getElementById('guestSuccess');
+/* ✅ АНКЕТА — ручная инициализация Pageclip с ВАШИМ URL */
+(function initRsvpForm() {
+    const form = document.getElementById('guestForm');
+    const successEl = document.getElementById('guestSuccess');
+    if (!form) return;
 
-if (guestForm && guestSuccess) {
-    let handled = false;
-
-    function showSuccess() {
-        if (handled) return;
-        handled = true;
-        guestForm.style.display = 'none';
-        guestSuccess.style.display = 'block';
-        guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    function purgePageclipArtifacts() {
+        document.querySelectorAll(
+            '.pageclip-overlay, .pageclip-thankyou, .pageclip-form--success, .pageclip-form__success'
+        ).forEach(function (el) {
+            el.style.display = 'none';
+            el.style.visibility = 'hidden';
+            setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 50);
+        });
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
     }
 
-    // Слушаем событие Pageclip
-    guestForm.addEventListener('pageclip-form-submit', function(e) {
-        if (e.detail && e.detail.success) {
-            showSuccess();
+    function initPageclip() {
+        if (typeof Pageclip === 'undefined' || typeof Pageclip.form !== 'function') {
+            setTimeout(initPageclip, 50);
+            return;
         }
-    });
 
-    // Fallback: если Pageclip добавит класс успеха
-    const observer = new MutationObserver(() => {
-        if (guestForm.classList.contains('pageclip-form--success') ||
-            guestForm.classList.contains('pageclip-form__success')) {
-            showSuccess();
-            observer.disconnect();
+        try {
+            Pageclip.form(form, {
+                onSubmit: function () {
+                    const btn = form.querySelector('button[type="submit"]');
+                    if (btn) btn.disabled = true;
+                },
+                onResponse: function (error) {
+                    if (error) {
+                        console.error('[Pageclip] Ошибка отправки:', error);
+                        const btn = form.querySelector('button[type="submit"]');
+                        if (btn) btn.disabled = false;
+                        alert('Не удалось отправить. Попробуйте ещё раз или напишите нам в Telegram.');
+                        return;
+                    }
+
+                    form.style.display = 'none';
+                    form.setAttribute('hidden', '');
+
+                    if (successEl) {
+                        successEl.classList.add('is-visible');
+                        successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+
+                    purgePageclipArtifacts();
+                    setTimeout(purgePageclipArtifacts, 100);
+                    setTimeout(purgePageclipArtifacts, 500);
+                }
+            });
+            console.log('[Pageclip] Форма инициализирована. URL: mTRDbCo3EfLccdcif5VsNofu4mUIvVyI');
+        } catch (e) {
+            console.error('[Pageclip] Ошибка инициализации:', e);
         }
-    });
-    observer.observe(guestForm, { attributes: true, childList: true, subtree: true });
-}
+    }
+
+    initPageclip();
+})();
 
 </script>
 
