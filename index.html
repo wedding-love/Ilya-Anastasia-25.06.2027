@@ -978,17 +978,15 @@ div[data-pageclip-target="overlay"] {
             Это поможет нам подготовить для вас незабываемый праздник.
         </p>
 
-        <!-- Шаг 3: Форма Pageclip.
-             Порядок колонок в админке:
-             Имя и фамилия | Присутствие | Напитки | Аллергии | Пожелания -->
+        <!-- Форма. Класса pageclip-form НЕТ — инициализируем вручную через Pageclip.form(). -->
         <form
-            action="https://send.pageclip.co/mtvLcDTwcI0zEpu1LxzuJiO1c98EkEmM/Answers"
-            class="guest-form pageclip-form"
+            action="https://send.pageclip.co/mTRDbCo3EfLccdcjf5VsNofu4mUIvVyI/Answers"
+            class="guest-form"
             method="post"
             id="guestForm"
         >
 
-            <!-- 1. Гость (первая колонка) -->
+            <!-- 1. Имя и фамилия -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Ваше имя и фамилия</legend>
                 <input
@@ -1016,7 +1014,7 @@ div[data-pageclip-target="overlay"] {
                 </div>
             </fieldset>
 
-            <!-- 3. Напитки (собираются в одно скрытое поле) -->
+            <!-- 3. Напитки — собираются в ОДНО поле "Напитки" через запятую -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Какие напитки вы предпочитаете?</legend>
                 <div class="guest-options" id="drinksGroup">
@@ -1070,12 +1068,12 @@ div[data-pageclip-target="overlay"] {
                 >
             </fieldset>
 
-            <button class="guest-submit pageclip-form__submit" type="submit">
+            <button class="guest-submit" type="submit">
                 <span>ОТПРАВИТЬ ОТВЕТ</span>
             </button>
         </form>
 
-        <!-- Ваше кастомное сообщение об успехе -->
+        <!-- Кастомное сообщение об успехе (вне формы) -->
         <div class="guest-success" id="guestSuccess" role="status">
             Спасибо за ваш ответ! Мы вас ждём!
         </div>
@@ -1215,7 +1213,7 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
     }, { passive: true });
 }
 
-/* СБОР ВЫБРАННЫХ НАПИТКОВ В ОДНО ПОЛЕ */
+/* СБОР ВЫБРАННЫХ НАПИТКОВ В ОДНО ПОЛЕ "Напитки" */
 (function initDrinksField() {
     const drinksGroup = document.getElementById('drinksGroup');
     const drinksHidden = document.getElementById('drinksHidden');
@@ -1235,43 +1233,59 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
     syncDrinks();
 })();
 
-/* АНКЕТА — показываем ваше сообщение после успешной отправки в Pageclip */
+/* АНКЕТА — ручная инициализация Pageclip (как в шаблоне Василия и Александры) */
 (function initGuestForm() {
     const guestForm = document.getElementById('guestForm');
     const guestSuccess = document.getElementById('guestSuccess');
     if (!guestForm || !guestSuccess) return;
 
-    let handled = false;
+    if (typeof Pageclip === 'undefined' || typeof Pageclip.form !== 'function') {
+        console.error('[Pageclip] Библиотека не загружена');
+        return;
+    }
 
-    function showSuccess() {
-        if (handled) return;
-        handled = true;
-
-        guestForm.style.display = 'none';
-        guestForm.setAttribute('hidden', '');
-        guestSuccess.classList.add('is-visible');
-        guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
+    // Очистка артефактов Pageclip (оверлей, модалка, белый фон)
+    function purgePageclipArtifacts() {
+        document.querySelectorAll(
+            '.pageclip-overlay, .pageclip-thankyou, .pageclip-form--success, .pageclip-form__success'
+        ).forEach(function (el) {
+            el.style.display = 'none';
+            el.style.visibility = 'hidden';
+            setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 50);
+        });
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
     }
 
-    // Официальное событие Pageclip
-    document.addEventListener('pageclip-form-success', function(event) {
-        if (event.detail && event.detail.form && event.detail.form.id === 'guestForm') {
-            showSuccess();
-        }
-    });
+    try {
+        Pageclip.form(guestForm, {
+            onSubmit: function () {
+                const btn = guestForm.querySelector('button[type="submit"]');
+                if (btn) btn.disabled = true;
+            },
+            onResponse: function (error) {
+                if (error) {
+                    console.error('[Pageclip] Ошибка:', error);
+                    const btn = guestForm.querySelector('button[type="submit"]');
+                    if (btn) btn.disabled = false;
+                    alert('Не удалось отправить. Попробуйте ещё раз или напишите нам в Telegram.');
+                    return;
+                }
 
-    // Резервный вариант
-    const obs = new MutationObserver(function () {
-        if (guestForm.classList.contains('pageclip-form--success') ||
-            guestForm.classList.contains('pageclip-form__success')) {
-            showSuccess();
-            obs.disconnect();
-        }
-    });
-    obs.observe(guestForm, { attributes: true, childList: true, subtree: true });
+                // УСПЕХ: скрываем форму, показываем свой текст
+                guestForm.style.display = 'none';
+                guestForm.setAttribute('hidden', '');
+                guestSuccess.classList.add('is-visible');
+                guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                purgePageclipArtifacts();
+                setTimeout(purgePageclipArtifacts, 100);
+            }
+        });
+        console.log('[Pageclip] Анкета инициализирована');
+    } catch (e) {
+        console.error('[Pageclip] Ошибка инициализации:', e);
+    }
 })();
 </script>
 
