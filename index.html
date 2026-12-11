@@ -554,7 +554,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin-bottom: 55px;
 }
 .guest-form { display: flex; flex-direction: column; gap: 42px; }
-.guest-question { border: none; padding: 0; margin: 0; min-width: 0; }
+.guest-question { border: none; padding: 0; margin: 0; min-width: 0; display: block; width: 100%; }
 .guest-question-title {
     display: block;
     width: 100%;
@@ -564,6 +564,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     margin-bottom: 22px;
     color: #fff;
     white-space: nowrap;
+    padding: 0;
 }
 .guest-options { display: flex; flex-direction: column; gap: 17px; }
 .guest-option {
@@ -627,7 +628,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .guest-input:focus { border-bottom-color: #c3def9; }
 .guest-input::placeholder { color: rgba(255,255,255,0.4); }
-.guest-input--short { max-width: 80%; margin-left: auto; margin-right: auto; }
+
+/* Укороченные поля — обёртка центрирует содержимое внутри секции */
+.guest-input-narrow {
+    width: 80%;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
 .guest-submit {
     width: 100%;
     min-height: 65px;
@@ -935,12 +943,12 @@ div[data-pageclip-target="overlay"] {
             Это поможет нам подготовить для вас незабываемый праздник.
         </p>
 
-        <!-- ✅ ВАШ URL: mTRDbCo3EfLccdcif5VsNofu4mUIvVyI -->
+        <!-- ✅ Шаг 3: Форма с указанным вами URL и классом pageclip-form -->
         <form
-            action="https://send.pageclip.co/mTRDbCo3EfLccdcif5VsNofu4mUIvVyI/Answers"
+            action="https://send.pageclip.co/mtvLcDTwcI0zEpu1LxzuJiO1c98EkEmM/Answers"
+            class="guest-form pageclip-form"
             method="post"
             id="guestForm"
-            class="guest-form"
         >
 
             <fieldset class="guest-question reveal">
@@ -999,27 +1007,33 @@ div[data-pageclip-target="overlay"] {
                 </div>
             </fieldset>
 
+            <!-- ✅ Поле «Аллергии» — центрировано через обёртку -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Аллергии и особенности питания</legend>
-                <input
-                    class="guest-input guest-input--short"
-                    type="text"
-                    name="Аллергии и особенности питания"
-                    placeholder="Аллергии (необязательно)"
-                >
+                <div class="guest-input-narrow">
+                    <input
+                        class="guest-input"
+                        type="text"
+                        name="Аллергии и особенности питания"
+                        placeholder="Аллергии (необязательно)"
+                    >
+                </div>
             </fieldset>
 
+            <!-- ✅ Поле «Пожелания» — центрировано через обёртку -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Есть ли у вас пожелания?</legend>
-                <input
-                    class="guest-input guest-input--short"
-                    type="text"
-                    name="Пожелания"
-                    placeholder="Пожелания (необязательно)"
-                >
+                <div class="guest-input-narrow">
+                    <input
+                        class="guest-input"
+                        type="text"
+                        name="Пожелания"
+                        placeholder="Пожелания (необязательно)"
+                    >
+                </div>
             </fieldset>
 
-            <button class="guest-submit" type="submit">
+            <button class="guest-submit pageclip-form__submit" type="submit">
                 <span>ОТПРАВИТЬ ОТВЕТ</span>
             </button>
         </form>
@@ -1066,7 +1080,9 @@ div[data-pageclip-target="overlay"] {
 
 <script>
 
-/* МУЗЫКА */
+/* ================================
+   МУЗЫКА
+================================ */
 const music = document.getElementById('backgroundMusic');
 music.volume = 0.4;
 function startMusic() {
@@ -1080,7 +1096,9 @@ startMusic();
 });
 window.addEventListener('scroll', startMusic, { once: true, passive: true });
 
-/* ТАЙМЕР */
+/* ================================
+   ТАЙМЕР
+================================ */
 const weddingDate = new Date(2027, 5, 25, 0, 0, 0).getTime();
 const daysElement = document.getElementById('days');
 const hoursElement = document.getElementById('hours');
@@ -1108,7 +1126,9 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* ПОЯВЛЕНИЕ */
+/* ================================
+   ПОЯВЛЕНИЕ ПРИ ПРОКРУТКЕ
+================================ */
 const revealElements = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -1120,7 +1140,9 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 revealElements.forEach(element => observer.observe(element));
 
-/* СЛАЙДЕР */
+/* ================================
+   СЛАЙДЕР
+================================ */
 const galleryTrack = document.getElementById('galleryTrack');
 const galleryPrev = document.getElementById('galleryPrev');
 const galleryNext = document.getElementById('galleryNext');
@@ -1164,15 +1186,19 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
     }, { passive: true });
 }
 
-/* ✅ АНКЕТА — ручная инициализация Pageclip с ВАШИМ URL */
-(function initRsvpForm() {
-    const form = document.getElementById('guestForm');
-    const successEl = document.getElementById('guestSuccess');
-    if (!form) return;
+/* ================================
+   АНКЕТА — успешная отправка Pageclip
+================================ */
+(function initGuestForm() {
+    const guestForm = document.getElementById('guestForm');
+    const guestSuccess = document.getElementById('guestSuccess');
+    if (!guestForm || !guestSuccess) return;
+
+    let handled = false;
 
     function purgePageclipArtifacts() {
         document.querySelectorAll(
-            '.pageclip-overlay, .pageclip-thankyou, .pageclip-form--success, .pageclip-form__success'
+            '.pageclip-overlay, .pageclip-thankyou, .pageclip-form--success, .pageclip-form__success, div[data-pageclip-target="thankyou"], div[data-pageclip-target="overlay"]'
         ).forEach(function (el) {
             el.style.display = 'none';
             el.style.visibility = 'hidden';
@@ -1182,47 +1208,34 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
         document.documentElement.style.overflow = '';
     }
 
-    function initPageclip() {
-        if (typeof Pageclip === 'undefined' || typeof Pageclip.form !== 'function') {
-            setTimeout(initPageclip, 50);
-            return;
-        }
-
-        try {
-            Pageclip.form(form, {
-                onSubmit: function () {
-                    const btn = form.querySelector('button[type="submit"]');
-                    if (btn) btn.disabled = true;
-                },
-                onResponse: function (error) {
-                    if (error) {
-                        console.error('[Pageclip] Ошибка отправки:', error);
-                        const btn = form.querySelector('button[type="submit"]');
-                        if (btn) btn.disabled = false;
-                        alert('Не удалось отправить. Попробуйте ещё раз или напишите нам в Telegram.');
-                        return;
-                    }
-
-                    form.style.display = 'none';
-                    form.setAttribute('hidden', '');
-
-                    if (successEl) {
-                        successEl.classList.add('is-visible');
-                        successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-
-                    purgePageclipArtifacts();
-                    setTimeout(purgePageclipArtifacts, 100);
-                    setTimeout(purgePageclipArtifacts, 500);
-                }
-            });
-            console.log('[Pageclip] Форма инициализирована. URL: mTRDbCo3EfLccdcif5VsNofu4mUIvVyI');
-        } catch (e) {
-            console.error('[Pageclip] Ошибка инициализации:', e);
-        }
+    function showSuccess() {
+        if (handled) return;
+        handled = true;
+        guestForm.style.display = 'none';
+        guestForm.setAttribute('hidden', '');
+        guestSuccess.classList.add('is-visible');
+        guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        purgePageclipArtifacts();
+        setTimeout(purgePageclipArtifacts, 100);
+        setTimeout(purgePageclipArtifacts, 500);
     }
 
-    initPageclip();
+    // Основной слушатель — событие Pageclip
+    guestForm.addEventListener('pageclip-form-submit', function (e) {
+        if (e.detail && e.detail.success) {
+            showSuccess();
+        }
+    });
+
+    // Fallback: если Pageclip добавит класс успеха
+    const obs = new MutationObserver(function () {
+        if (guestForm.classList.contains('pageclip-form--success') ||
+            guestForm.classList.contains('pageclip-form__success')) {
+            showSuccess();
+            obs.disconnect();
+        }
+    });
+    obs.observe(guestForm, { attributes: true, childList: true, subtree: true });
 })();
 
 </script>
