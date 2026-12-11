@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 
-<title> Илья & Анастасия| Wedding Day</title>
+<title>Илья & Анастасия | Wedding Day</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Стили Pageclip -->
+<link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen">
 
 <style>
 
@@ -1631,7 +1634,8 @@ button, a {
             Это поможет нам подготовить для вас незабываемый праздник.
         </p>
 
-        <form class="guest-form" id="guestForm">
+        <!-- Добавлены атрибуты action и method, класс pageclip-form -->
+        <form class="guest-form pageclip-form" id="guestForm" action="https://send.pageclip.co/mTRDbCo3EfLccdcif5VsNofu4mUIvVyI/Answers" method="post">
 
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Ваше имя и фамилия</legend>
@@ -1719,11 +1723,13 @@ button, a {
                 >
             </fieldset>
 
-            <button class="guest-submit reveal" type="submit">
-                ОТПРАВИТЬ ОТВЕТ
+            <!-- Кнопка обернута в <span> для Pageclip и добавлен класс -->
+            <button class="guest-submit reveal pageclip-form__submit" type="submit">
+                <span>ОТПРАВИТЬ ОТВЕТ</span>
             </button>
         </form>
 
+        <!-- Блок успешной отправки -->
         <div class="guest-success" id="guestSuccess" role="status">
             Спасибо за ваш ответ!
         </div>
@@ -1761,6 +1767,9 @@ button, a {
     </div>
 </section>
 
+
+<!-- Подключение скрипта Pageclip перед закрывающим тегом body -->
+<script src="https://s.pageclip.co/v1/pageclip.js" charset="utf-8"></script>
 
 <script>
 
@@ -1911,30 +1920,41 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
 
 
 /* =========================
-   АНКЕТА ГОСТЯ
+   АНКЕТА ГОСТЯ (Обновленный скрипт для Pageclip)
 ========================= */
 
 const guestForm = document.getElementById('guestForm');
+const guestSuccess = document.getElementById('guestSuccess');
 
-if (guestForm) {
-    guestForm.addEventListener('submit', function(event) {
-        event.preventDefault();
+if (guestForm && guestSuccess) {
+    let handled = false;
 
-        const formData = new FormData(guestForm);
-
-        const guest = {
-            name: formData.get('guestName'),
-            attendance: formData.get('attendance'),
-            drinks: formData.getAll('drinks'),
-            allergy: formData.get('allergy'),
-            wishes: formData.get('wishes')
-        };
-
-        console.log('Ответ гостя:', guest);
-
+    // Функция для показа сообщения об успехе
+    function showSuccess() {
+        if (handled) return;
+        handled = true;
         guestForm.style.display = 'none';
-        document.getElementById('guestSuccess').style.display = 'block';
+        guestSuccess.style.display = 'block';
+        // Плавная прокрутка к сообщению
+        guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Слушаем событие успешной отправки от Pageclip
+    guestForm.addEventListener('pageclip-form-submit', function(e) {
+        if (e.detail && e.detail.success) {
+            showSuccess();
+        }
     });
+
+    // Fallback на случай, если Pageclip добавит класс успеха
+    const observer = new MutationObserver(() => {
+        if (guestForm.classList.contains('pageclip-form--success') ||
+            guestForm.classList.contains('pageclip-form__success')) {
+            showSuccess();
+            observer.disconnect();
+        }
+    });
+    observer.observe(guestForm, { attributes: true, childList: true, subtree: true });
 }
 
 </script>
