@@ -963,7 +963,7 @@ div[data-pageclip-target="overlay"] {
             Это поможет нам подготовить для вас незабываемый праздник.
         </p>
 
-        <!-- ✅ Шаг 3: Форма Pageclip — с префиксами 1., 2., 3., 4., 5. для гарантии порядка колонок -->
+        <!-- ✅ Форма Pageclip: нормальные имена полей без цифр -->
         <form
             action="https://send.pageclip.co/mtvLcDTwcI0zEpu1LxzuJiO1c98EkEmM/Answers"
             class="guest-form pageclip-form"
@@ -971,13 +971,13 @@ div[data-pageclip-target="overlay"] {
             id="guestForm"
         >
 
-            <!-- 1. Имя гостя -->
+            <!-- 1. Имя и фамилия -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Ваше имя и фамилия</legend>
                 <input
                     class="guest-input"
                     type="text"
-                    name="1. Имя и фамилия"
+                    name="Имя и фамилия"
                     placeholder="Введите ваше имя"
                     autocomplete="name"
                     required
@@ -989,65 +989,65 @@ div[data-pageclip-target="overlay"] {
                 <legend class="guest-question-title">Сможете ли вы присутствовать?</legend>
                 <div class="guest-options">
                     <label class="guest-option">
-                        <input type="radio" name="2. Присутствие" value="Да, приду" required>
+                        <input type="radio" name="Присутствие" value="Да, приду" required>
                         Да, приду
                     </label>
                     <label class="guest-option">
-                        <input type="radio" name="2. Присутствие" value="К сожалению, не смогу">
+                        <input type="radio" name="Присутствие" value="К сожалению, не смогу">
                         К сожалению, не смогу
                     </label>
                 </div>
             </fieldset>
 
-            <!-- 3. Напитки — как JSON-объект -->
+            <!-- 3. Напитки — JSON-объект -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Какие напитки вы предпочитаете?</legend>
                 <div class="guest-options">
                     <label class="guest-option">
-                        <input type="checkbox" name="3. Напитки[Шампанское]" value="Да">
+                        <input type="checkbox" name="Напитки[Шампанское]" value="Да">
                         Шампанское
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="3. Напитки[Белое вино]" value="Да">
+                        <input type="checkbox" name="Напитки[Белое вино]" value="Да">
                         Белое вино
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="3. Напитки[Красное вино]" value="Да">
+                        <input type="checkbox" name="Напитки[Красное вино]" value="Да">
                         Красное вино
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="3. Напитки[Водка]" value="Да">
+                        <input type="checkbox" name="Напитки[Водка]" value="Да">
                         Водка
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="3. Напитки[Виски]" value="Да">
+                        <input type="checkbox" name="Напитки[Виски]" value="Да">
                         Виски
                     </label>
                     <label class="guest-option">
-                        <input type="checkbox" name="3. Напитки[Безалкогольные]" value="Да">
+                        <input type="checkbox" name="Напитки[Безалкогольные]" value="Да">
                         Безалкогольные
                     </label>
                 </div>
             </fieldset>
 
-            <!-- 4. Аллергии — полная ширина, как поле имени -->
+            <!-- 4. Аллергии -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Аллергии и особенности питания</legend>
                 <input
                     class="guest-input"
                     type="text"
-                    name="4. Аллергии"
+                    name="Аллергии"
                     placeholder="Аллергии (необязательно)"
                 >
             </fieldset>
 
-            <!-- 5. Пожелания — полная ширина, как поле имени -->
+            <!-- 5. Пожелания -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Есть ли у вас пожелания?</legend>
                 <input
                     class="guest-input"
                     type="text"
-                    name="5. Пожелания"
+                    name="Пожелания"
                     placeholder="Пожелания (необязательно)"
                 >
             </fieldset>
