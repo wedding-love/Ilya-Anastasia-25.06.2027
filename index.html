@@ -698,9 +698,25 @@ input:focus, textarea:focus, select:focus, button:focus {
 }
 .guest-success.is-visible { display: block; }
 
-/* Скрываем стандартные попапы Pageclip, чтобы показать наше сообщение */
-.pageclip-overlay, .pageclip-thankyou, div[data-pageclip-target="thankyou"] {
+/* ============ СКРЫТИЕ АРТЕФАКТОВ PAGECLIP ============ */
+.pageclip-overlay,
+.pageclip-thankyou,
+.pageclip-form--success,
+.pageclip-form__success,
+div[data-pageclip-target="thankyou"],
+div[data-pageclip-target="overlay"] {
     display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    position: static !important;
 }
 
 /* КОНТАКТЫ */
@@ -1213,25 +1229,43 @@ if (galleryTrack && galleryPrev && galleryNext && galleryDots) {
 })();
 
 /* АНКЕТА — показываем ваше сообщение после успешной отправки в Pageclip */
-document.addEventListener('pageclip-form-success', function(event) {
-    // Проверяем, что событие пришло именно от нашей формы
-    if (event.detail && event.detail.form && event.detail.form.id === 'guestForm') {
-        const guestForm = document.getElementById('guestForm');
-        const guestSuccess = document.getElementById('guestSuccess');
+(function initGuestForm() {
+    const guestForm = document.getElementById('guestForm');
+    const guestSuccess = document.getElementById('guestSuccess');
+    if (!guestForm || !guestSuccess) return;
+
+    let handled = false;
+
+    function showSuccess() {
+        if (handled) return;
+        handled = true;
         
-        // Скрываем форму
         guestForm.style.display = 'none';
         guestForm.setAttribute('hidden', '');
-        
-        // Показываем ваше сообщение
         guestSuccess.classList.add('is-visible');
         guestSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
         
-        // Убираем возможную блокировку скролла от Pageclip
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
     }
-});
+
+    // Официальное событие Pageclip
+    document.addEventListener('pageclip-form-success', function(event) {
+        if (event.detail && event.detail.form && event.detail.form.id === 'guestForm') {
+            showSuccess();
+        }
+    });
+
+    // Резервный вариант
+    const obs = new MutationObserver(function () {
+        if (guestForm.classList.contains('pageclip-form--success') ||
+            guestForm.classList.contains('pageclip-form__success')) {
+            showSuccess();
+            obs.disconnect();
+        }
+    });
+    obs.observe(guestForm, { attributes: true, childList: true, subtree: true });
+})();
 </script>
 
 </body>
