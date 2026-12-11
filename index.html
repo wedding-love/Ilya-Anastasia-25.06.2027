@@ -628,7 +628,6 @@ input:focus, textarea:focus, select:focus, button:focus {
     left: 4px;
 }
 
-/* ✅ ИСПРАВЛЕНИЕ: фиксированная высота инпута — форма больше не «растёт» при вводе */
 .guest-input {
     display: block;
     width: 100%;
@@ -659,7 +658,6 @@ input:focus, textarea:focus, select:focus, button:focus {
 }
 .guest-input::placeholder { color: rgba(255,255,255,0.4); }
 
-/* ✅ На мобильных шрифт 16px — iOS больше не зумит и не «прыгает» */
 @media (max-width: 600px) {
     .guest-input,
     .guest-input:focus {
@@ -1014,7 +1012,7 @@ div[data-pageclip-target="overlay"] {
                 </div>
             </fieldset>
 
-            <!-- 3. Напитки — всё собирается в одно поле "3. Напитки" -->
+            <!-- 3. Напитки -->
             <fieldset class="guest-question reveal">
                 <legend class="guest-question-title">Какие напитки вы предпочитаете?</legend>
                 <div class="guest-options" id="drinksGroup">
